@@ -1,6 +1,12 @@
 {
   "name": "Ścięgnokości",
   "description": "<p>Sekcja Wydania 5</p>",
+  "image": {
+    "src": "/media/posts/wydanie-5-krainy-12122026/sciegnokosci.png",
+    "alt": "Ścięgnokości. Jasna kość leżąca ukośnie na falujących pasmach w odcieniach bordo, czerwieni i pomarańczu.",
+    "width": 1920,
+    "height": 1080
+  },
   "displayFeaturedImage": true,
   "displayPostCounter": false,
   "displayDescription": false,

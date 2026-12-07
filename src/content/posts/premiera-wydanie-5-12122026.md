@@ -8,6 +8,7 @@ tags: ["wydarzenia", "wydanie-5-krainy", "premiera"]
 mainTag: "wydarzenia"
 excludeFromHomepage: true
 featured: true
+featuredImage: {"src": "/media/posts/wydanie-5-krainy-12122026/wydarzenie.png", "alt": "Premiera 5. numeru „Krainy”, 12 grudnia 2026, POZa Linią. Napis na czarnym polu, w tle cztery kolorowe mapy.", "width": 1920, "height": 1080}
 format: "html"
 ---
 
@@ -15,3 +16,7 @@ format: "html"
 <p>Tym razem motywem będą „Krainy”. W numerze zostaną zaprezentowane teksty 26 osób autorskich.</p>
 <p>📆 12 grudnia 2026</p>
 <p>Godzina, miejsce i program wydarzenia wkrótce.</p>
+<h3>Dostępność</h3>
+<p>Informacje o dostępności miejsca (m.in. wejście, toaleta, miejsca siedzące) podamy razem z godziną i adresem.</p>
+<p>Jeśli potrzebujesz wsparcia, żeby wziąć udział w premierze, napisz do nas: <a href="mailto:redakcja@xn--pozalini-p8a.pl">redakcja@pozalinią.pl</a>.</p>
+<p>Grafiki wydania 5 mają opisy alternatywne dla czytników ekranu.</p>

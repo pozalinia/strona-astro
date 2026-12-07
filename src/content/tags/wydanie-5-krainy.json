@@ -1,5 +1,11 @@
 {
   "name": "Wydanie 5 „Krainy”",
+  "image": {
+    "src": "/media/posts/wydanie-5-krainy-12122026/okladka.png",
+    "alt": "Okładka wydania 5 „Krainy”: cztery barwne mapy z czarnymi poziomicami – turkusowe kręgi przecięte pomarańczową linią, czerwone pasma z jasną kością, granatowe morze z wyspami i fioletowe wzgórza połączone żółtą przerywaną trasą. Pośrodku biały napis „Krainy” na czarnym tle.",
+    "width": 1920,
+    "height": 1080
+  },
   "displayFeaturedImage": true,
   "displayPostCounter": false,
   "displayDescription": false,
