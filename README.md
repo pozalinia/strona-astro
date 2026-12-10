@@ -31,7 +31,7 @@ public/assets/         CSS, JS i SVG motywu
 public/media/          obrazki wraz z wariantami responsive/ wygenerowanymi przez Publii
 public/admin/          panel redakcyjny Sveltia CMS (index.html + config.yml)
 public/_worker.js      Worker Cloudflare: biogramy redakcji i patronaty z Google Sheets
-scripts/               migracja z Publii i porównanie z Publii
+scripts/               nowy numer (numer.py, opis w NOWY-NUMER.md); migracja z Publii
 tests/                 testy (`npm test`): wybór strumienia GA wg domeny
 ```
 
@@ -80,15 +80,15 @@ Pokazuje adresy obecne tylko po jednej stronie oraz różnice w tekście, linkac
 Panel działa pod `/admin/` i zapisuje zmiany jako commity w repozytorium, po których Cloudflare Pages
 przebudowuje stronę. Konfiguracja: `public/admin/config.yml` (pola odwzorowują `src/content.config.ts`).
 
-- **Wpisy**, **Strony** – nowe treści w edytorze rich text (zapis w Markdownie, `format: markdown`).
-- **Wpisy z Publii**, **Strony z Publii** – treści przeniesione z Publii (`format: html`) edytowane jako kod,
-  bo edytor rich text zapisuje wyłącznie Markdown i zniszczyłby formatowanie wierszy.
-- **Tagi**, **Osoby autorskie** – pliki JSON; opisy i biogramy to HTML.
+- **Wydania**, **Wydarzenia**, **Teksty numerów**, **Strony** – domyślne kolekcje (Markdown, `format: markdown`, rozdzielone polem `kind`): każda ma formularz dopasowany do roli, edytor rich text z przełącznikiem na kod (`raw`), wymagany `alt` (WCAG), blokadę wklejania zewnętrznych URL-i obrazków (`choose_url: false`) i automatyczną kompresję do WebP (maks. 1920 px).
+- **Menu i ustawienia** – edycja pozycji menu głównego (`src/data/menu.json`) bez grzebania w kodzie.
+- **Tagi**, **Osoby autorskie** – pliki JSON (`delete: false`, żeby nie zerwać odwołań).
+- **Archiwum z Publii (HTML)** – archiwalne wydania 1–4 przeniesione z Publii (`format: html`, `create: false`, `delete: false`), za separatorem na dole, edytowane jako kod.
 - Obrazki: `/media/posts/<slug wpisu lub strony>/`, `/media/tags/<slug tagu>/`, pliki ogólne `/media/files/`.
 
-Autor/ka, dział i numer wydania wybiera się z list. „Numer wydania” pokazuje wpisy oznaczone jako
-wyróżnione (strony numerów). Numer i dział trzeba zaznaczyć także w polu „Tagi” – od tego zależą
-listy na stronach tagów.
+Na stronie wydania (kolekcja **Wydania**) ustawiasz zarówno **Kafelki strony numeru** (`tiles`), jak i **Kolejność czytania ◁ ▷** (`readingOrder`) – strzałki poprzedni/następny w tekstach numeru wyliczają się stąd automatycznie. Tag działu (`mainTag`) i tag wybranego numeru (`releasePost`) Astro dopina automatycznie, więc nie trzeba ich dublować w polu „Dodatkowe tagi”.
+
+Przy każdym pushu na `preview` i PR do `main` GitHub Actions (`.github/workflows/ci.yml`) uruchamia `npm test`, `npm run build` oraz `npm run check` (kontrola `config.yml`, relacji, WCAG i wszystkich linków w `dist/`).
 
 Dopóki działa migracja z Publii, `scripts/migrate-publii.py` nadpisze zmiany zrobione w panelu –
 panelu używaj po ostatniej migracji.
@@ -96,19 +96,13 @@ panelu używaj po ostatniej migracji.
 Lokalnie bez logowania: `npm run dev`, potem `http://localhost:4321/admin/index.html` (serwer deweloperski
 Astro nie otwiera `index.html` dla samego `/admin/`) i „Pracuj z lokalnym repozytorium” (Chrome lub Edge).
 
-### Logowanie przez GitHub (jednorazowo)
+### Logowanie przez GitHub (wdrożone)
 
-1. Wdróż Workera [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) na Cloudflare Workers
-   i zanotuj jego adres `https://sveltia-cms-auth.<SUBDOMENA>.workers.dev`.
-2. Zarejestruj aplikację OAuth na <https://github.com/settings/applications/new> (dla organizacji:
-   ustawienia organizacji `pozalinia` → Developer settings → OAuth Apps). Authorization callback URL:
-   `<adres Workera>/callback`. Wygeneruj Client Secret.
-3. W ustawieniach Workera (Settings → Variables) dodaj `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`
-   (jako sekret) i `ALLOWED_DOMAINS` = `pozalinia.pl`.
-4. W `public/admin/config.yml` odkomentuj `base_url` i wpisz adres Workera.
-
-Bez Workera można zalogować się tokenem GitHub („Sign In with Token”). Osoby z redakcji potrzebują
-uprawnień do zapisu w repozytorium `pozalinia/strona-astro`.
+Logowanie w panelu działa przez wdrożony Worker [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth)
+(`https://sveltia-cms-auth.ga-an7213.workers.dev`, wpisany jako `base_url` w `public/admin/config.yml`)
+połączony z aplikacją GitHub App zainstalowaną wyłącznie na repozytorium `pozalinia/strona-astro`.
+Osoby z redakcji potrzebują uprawnień do zapisu w repozytorium `pozalinia/strona-astro` i logują się
+przyciskiem „Sign In with GitHub” (bez ręcznych tokenów).
 
 ## Wdrożenie (Cloudflare Pages)
 

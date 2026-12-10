@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "Wieże"
 date: "2026-12-07T10:33:00Z"
 updated: "2026-12-07T10:33:00Z"
@@ -7,36 +8,34 @@ template: "poem"
 tags: ["wydanie-5-krainy", "transfer"]
 mainTag: "transfer"
 excludeFromHomepage: true
-prevPost: "gris"
-nextPost: "widmo-glodu-na-przednowku"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "transfer"
-format: "html"
+format: "markdown"
 ---
 
-<p>Na końcu chodnika dwie</p>
-<p>wierzę, że święte</p>
-<p> </p>
-<p>Chmury rozmiarów cywilizacji</p>
-<p>z symetrycznymi katakumbami</p>
-<p>toczą wojnę</p>
-<p>        dwa lekkie działa</p>
-<p> </p>
-<p>Zaczynam robić listę ramion:</p>
-<p>        1. dwa rogi dwuspadowe</p>
-<p>        2. dwie lwie nogi lewe (od przodu, bo z boku dwoją się nieparzyście)</p>
-<p>        3. dwa skrzydła gipsowe</p>
-<p>        4. ręka lewa z palczastymi piórami</p>
-<p>        5. ręka prawa zaciśnięta na stali</p>
-<p> </p>
-<p>Dwa ciemne piece kaflowe</p>
-<p>kominy złączone</p>
-<p>        kre      -ne      -la      -żem</p>
-<p> </p>
-<p>A gdy przechodzę między paniami</p>
-<p>        dłoń w dłoń</p>
-<p>                oko w oko</p>
-<p>                        ząb w ząb</p>
-<p>twarz</p>
-<p>        twarz odwiesza</p>
-<p>na dwa czteropromienne haki</p>
+Na końcu chodnika dwie\
+wierzę, że święte
+
+Chmury rozmiarów cywilizacji\
+z symetrycznymi katakumbami\
+toczą wojnę\
+        dwa lekkie działa
+
+Zaczynam robić listę ramion:\
+        1. dwa rogi dwuspadowe\
+        2. dwie lwie nogi lewe (od przodu, bo z boku dwoją się nieparzyście)\
+        3. dwa skrzydła gipsowe\
+        4. ręka lewa z palczastymi piórami\
+        5. ręka prawa zaciśnięta na stali
+
+Dwa ciemne piece kaflowe\
+kominy złączone\
+        kre      -ne      -la      -żem
+
+A gdy przechodzę między paniami\
+        dłoń w dłoń\
+                oko w oko\
+                        ząb w ząb\
+twarz\
+        twarz odwiesza\
+na dwa czteropromienne haki

@@ -22,9 +22,29 @@ export const pageUrl = (page: Page) => `/${page.data.parent ? `${page.data.paren
 export const isListed = (post: Post) => !post.data.hidden;
 export const isOnHomepage = (post: Post) => isListed(post) && !post.data.excludeFromHomepage;
 
+/**
+ * Pełna lista tagów wpisu: jawne `tags` + automatycznie dopinane `mainTag` (dział)
+ * oraz tag numeru ze strony wskazanej przez `releasePost` (bez technicznego tagu „wydania”).
+ */
+export function effectiveTags(post: Post, postBySlug?: Map<string, Post>): string[] {
+  const result = new Set(post.data.tags);
+  if (post.data.mainTag) result.add(post.data.mainTag);
+  if (post.data.releasePost && postBySlug) {
+    const release = postBySlug.get(post.data.releasePost);
+    if (release) {
+      for (const tag of release.data.tags) {
+        if (tag !== 'wydania') result.add(tag);
+      }
+    }
+  }
+  return [...result];
+}
+
 /** Widoczne wpisy z danym tagiem (strona tagu powstaje tylko, gdy są jakieś). */
-export const postsWithTag = (posts: Post[], tag: string) =>
-  posts.filter((post) => isListed(post) && post.data.tags.includes(tag));
+export const postsWithTag = (posts: Post[], tag: string, postBySlug?: Map<string, Post>) => {
+  const lookup = postBySlug ?? new Map(posts.map((post) => [post.id, post]));
+  return posts.filter((post) => isListed(post) && effectiveTags(post, lookup).includes(tag));
+};
 
 const newestFirst = (a: Post, b: Post) =>
   b.data.date.getTime() - a.data.date.getTime() || (b.data.publiiId ?? 0) - (a.data.publiiId ?? 0);
@@ -40,11 +60,27 @@ export async function getPages() {
 
 export async function getLookups() {
   const [posts, tags, authors] = await Promise.all([getPosts(), getCollection('tags'), getCollection('authors')]);
+  const postBySlug = new Map(posts.map((post) => [post.id, post]));
+
+  // Automatyczna nawigacja ◁ ▷ wyliczana z pola `readingOrder` na stronach numerów
+  const orderNavBySlug = new Map<string, { prev?: Post; next?: Post; release: Post }>();
+  for (const issue of posts) {
+    const order = issue.data.readingOrder;
+    if (!order?.length) continue;
+    for (let i = 0; i < order.length; i++) {
+      const slug = order[i];
+      const prev = i === 0 ? issue : postBySlug.get(order[i - 1]);
+      const next = i === order.length - 1 ? issue : postBySlug.get(order[i + 1]);
+      orderNavBySlug.set(slug, { prev, next, release: issue });
+    }
+  }
+
   return {
     posts,
     tags,
     authors,
-    postBySlug: new Map(posts.map((post) => [post.id, post])),
+    postBySlug,
+    orderNavBySlug,
     postByPubliiId: new Map(
       posts.flatMap((post) => (post.data.publiiId === undefined ? [] : [[post.data.publiiId, post] as const])),
     ),

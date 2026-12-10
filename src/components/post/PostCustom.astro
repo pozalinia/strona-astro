@@ -20,26 +20,31 @@ const isReview = template === 'review';
 const bySlug = (slug?: string) => (slug ? lookups.postBySlug.get(slug) : undefined);
 const neighbour = (offset: number) =>
   data.publiiId === undefined ? undefined : lookups.postByPubliiId.get(data.publiiId + offset);
+const orderNav = lookups.orderNavBySlug.get(post.id);
 
-// Własne pole „poprzedni/następny”, a gdy puste – wpis o sąsiednim ID (jak w Publii)
-const prevTop = data.prevPost !== undefined ? bySlug(data.prevPost) : neighbour(-1);
-const nextTop = data.nextPost !== undefined ? bySlug(data.nextPost) : neighbour(1);
-// W szablonie recenzji dolna nawigacja nie ma awaryjnego sąsiada
-const prevBottom = isReview && data.prevPost === undefined ? undefined : prevTop;
-const nextBottom = isReview && data.nextPost === undefined ? undefined : nextTop;
+// Kolejność: 1) jawne prevPost/nextPost, 2) kolejność z readingOrder numeru, 3) sąsiednie ID z Publii
+const hasExplicitPrev = data.prevPost !== undefined;
+const hasExplicitNext = data.nextPost !== undefined;
+const prevTop = hasExplicitPrev ? bySlug(data.prevPost) : (orderNav ? orderNav.prev : neighbour(-1));
+const nextTop = hasExplicitNext ? bySlug(data.nextPost) : (orderNav ? orderNav.next : neighbour(1));
+// W szablonie recenzji z Publii dolna nawigacja nie ma awaryjnego sąsiada po publiiId
+const prevBottom = isReview && !hasExplicitPrev && !orderNav ? undefined : prevTop;
+const nextBottom = isReview && !hasExplicitNext && !orderNav ? undefined : nextTop;
 
 const heroImage = data.mainTag ? lookups.tagBySlug.get(data.mainTag)?.data.image : undefined;
 const author = lookups.authorBySlug.get(data.author);
 const showBio = template !== 'text' || data.displayAuthorBio;
 const coauthor = data.coauthor ? lookups.authorBySlug.get(data.coauthor) : undefined;
 const coauthorText = bySlug(data.coauthorText);
+const epigraphLines = data.epigraph ? data.epigraph.split(/\r?\n/).filter((l) => l.trim().length > 0) : [];
+const isMarkdown = data.format !== 'html';
 const navTitle = data.customTitle || data.title;
 const navTitleIsHtml = !!data.customTitle && template !== 'text';
 const navProps = { prev: prevTop, next: nextTop, title: navTitle, titleIsHtml: navTitleIsHtml };
 const bottomProps = {
   prev: prevBottom,
   next: nextBottom,
-  release: bySlug(data.releasePost),
+  release: bySlug(data.releasePost) ?? orderNav?.release,
   review: bySlug(data.reviewPost),
   plainPrev: template === 'text',
 };
@@ -71,7 +76,27 @@ const secondTitleStyle = 'text-align: center; margin-bottom: 2rem;';
     }
 
     <div class="post-layout">
-      <div class:list={['entry-wrapper content__entry layout-area-text', { 'post-poetary': template === 'poem' }]}>
+      <div
+        class:list={[
+          'entry-wrapper content__entry layout-area-text',
+          {
+            'content__entry--md': isMarkdown,
+            'post-poetary': template === 'poem',
+            'post-poetary--md': template === 'poem' && isMarkdown,
+          },
+        ]}
+      >
+        {
+          epigraphLines.length > 0 && (
+            <div class="poem-epigraph">
+              {epigraphLines.map((line) => (
+                <p class="align-right" style="white-space: normal; padding-right: 15%">
+                  <small>{line}</small>
+                </p>
+              ))}
+            </div>
+          )
+        }
         <PostBody entry={post} />
       </div>
       {showBio && author && <Bio author={author} heading={isReview ? 'h6' : 'h3'} />}
@@ -164,6 +189,38 @@ const secondTitleStyle = 'text-align: center; margin-bottom: 2rem;';
 }
 
 <style is:global>
+  .poem-epigraph {
+    margin-bottom: calc(var(--baseline) * 8 + 0.4vw);
+  }
+  .poem-epigraph p {
+    margin-top: calc(var(--baseline) * 2);
+  }
+  /* W Markdownie cytat blokowy (>) w recenzjach i wierszach działa jak .tekst-wciecie */
+  .content__entry--md blockquote {
+    border-top: none;
+    border-bottom: none;
+    color: inherit;
+    font-family: inherit;
+    font-style: normal;
+    font-variation-settings: inherit;
+    font-size: inherit;
+    padding: 0 0 0 30px;
+    margin-top: calc(var(--baseline) * 4 + 0.25vw);
+    margin-bottom: 0;
+  }
+  @media (min-width: 768px) {
+    .content__entry--md blockquote {
+      padding-left: 50px;
+    }
+  }
+  .post-poetary--md p {
+    line-height: 2;
+  }
+  .post-poetary--md p + p,
+  .post-poetary--md blockquote + p,
+  .post-poetary--md p + blockquote {
+    margin-top: calc(var(--baseline) * 8 + 0.4vw);
+  }
   .post-poetary.post-poetary--end {
     mask-image: none;
     -webkit-mask-image: none;

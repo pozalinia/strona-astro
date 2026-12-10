@@ -1,4 +1,5 @@
 ---
+kind: "event"
 title: "Spotkanie autorskie z Piotrem Oknińskim wokół książki poetyckiej „Pod pyszczkiem”"
 date: "2026-10-02T00:17:00"
 updated: "2026-10-02T00:18:00"
