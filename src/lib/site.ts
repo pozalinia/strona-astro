@@ -22,9 +22,29 @@ export const pageUrl = (page: Page) => `/${page.data.parent ? `${page.data.paren
 export const isListed = (post: Post) => !post.data.hidden;
 export const isOnHomepage = (post: Post) => isListed(post) && !post.data.excludeFromHomepage;
 
+/**
+ * Pełna lista tagów wpisu: jawne `tags` + automatycznie dopinane `mainTag` (dział)
+ * oraz tag numeru ze strony wskazanej przez `releasePost` (bez technicznego tagu „wydania”).
+ */
+export function effectiveTags(post: Post, postBySlug?: Map<string, Post>): string[] {
+  const result = new Set(post.data.tags);
+  if (post.data.mainTag) result.add(post.data.mainTag);
+  if (post.data.releasePost && postBySlug) {
+    const release = postBySlug.get(post.data.releasePost);
+    if (release) {
+      for (const tag of release.data.tags) {
+        if (tag !== 'wydania') result.add(tag);
+      }
+    }
+  }
+  return [...result];
+}
+
 /** Widoczne wpisy z danym tagiem (strona tagu powstaje tylko, gdy są jakieś). */
-export const postsWithTag = (posts: Post[], tag: string) =>
-  posts.filter((post) => isListed(post) && post.data.tags.includes(tag));
+export const postsWithTag = (posts: Post[], tag: string, postBySlug?: Map<string, Post>) => {
+  const lookup = postBySlug ?? new Map(posts.map((post) => [post.id, post]));
+  return posts.filter((post) => isListed(post) && effectiveTags(post, lookup).includes(tag));
+};
 
 const newestFirst = (a: Post, b: Post) =>
   b.data.date.getTime() - a.data.date.getTime() || (b.data.publiiId ?? 0) - (a.data.publiiId ?? 0);

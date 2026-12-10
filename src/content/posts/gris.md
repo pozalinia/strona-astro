@@ -11,17 +11,17 @@ prevPost: "erwartung"
 nextPost: "wieze"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "transfer"
-format: "html"
+format: "markdown"
 ---
 
-<p>pod ostatnią z warstw</p>
-<p>pigmentu znajdziesz</p>
-<p>stary szkic w którym</p>
-<p>ktoś zamknął istotę</p>
-<p>rzeczy</p>
-<p> </p>
-<p>obejrzysz printy i zdjęcia zamkniesz się</p>
-<p>w domu będziesz chciał wrócić do</p>
-<p>tego miejsca zedrzeć laserunek i już</p>
-<p>w spokoju patrzeć na monochromatyczne</p>
-<p>żyły</p>
+pod ostatnią z warstw\
+pigmentu znajdziesz\
+stary szkic w którym\
+ktoś zamknął istotę\
+rzeczy
+
+obejrzysz printy i zdjęcia zamkniesz się\
+w domu będziesz chciał wrócić do\
+tego miejsca zedrzeć laserunek i już\
+w spokoju patrzeć na monochromatyczne\
+żyły

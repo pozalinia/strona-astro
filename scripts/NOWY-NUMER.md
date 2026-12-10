@@ -45,6 +45,7 @@ Pokazuje, czego brakuje, buduje stronę i sprawdza odnośniki.
 
 ## Zasady, których skrypt się trzyma
 
+- Nowe wpisy numeru powstają jako Markdown (`format: markdown`), więc trafiają od razu do domyślnej kolekcji **Wpisy** w CMS (a kafelki strony numeru trafiają do pola `tiles` zamiast ręcznego HTML).
 - `import` nie nadpisuje istniejących wpisów. Podmienia tylko zaślepki („… w przygotowaniu”,
   „… wkrótce”). Różnice między plikiem a stroną wypisuje; `--nadpisz slug` bierze treść z pliku.
   Ręczne poprawki w CMS są więc bezpieczne.

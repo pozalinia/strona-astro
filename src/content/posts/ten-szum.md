@@ -11,12 +11,12 @@ prevPost: "to-mieso"
 nextPost: "hipertrofia"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "transfer"
-format: "html"
+format: "markdown"
 ---
 
-<p>słyszycie?</p>
-<p>ten szum w tle, to są te</p>
-<p>wszystkie zdarzenia którymi kosmos, codziennie</p>
-<p>wyciera sobie usta po jedzeniu dziury</p>
-<p> </p>
-<p>odbija się światłem</p>
+słyszycie?\
+ten szum w tle, to są te\
+wszystkie zdarzenia którymi kosmos, codziennie\
+wyciera sobie usta po jedzeniu dziury
+
+odbija się światłem

@@ -6,9 +6,9 @@ import Base from '../../../../layouts/Base.astro';
 import { getLookups, postsWithTag, SITE, tagUrl, type Post, type Tag } from '../../../../lib/site';
 
 export async function getStaticPaths() {
-  const { posts, tags } = await getLookups();
+  const { posts, postBySlug, tags } = await getLookups();
   return tags.flatMap((tag) => {
-    const tagged = postsWithTag(posts, tag.id);
+    const tagged = postsWithTag(posts, tag.id, postBySlug);
     if (!tagged.length) return [];
     const perPage = SITE.tagPostsPerPage;
     const pageCount = Math.ceil(tagged.length / perPage);

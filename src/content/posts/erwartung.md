@@ -11,13 +11,13 @@ prevPost: "wklad-wlasny"
 nextPost: "gris"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "transfer"
-format: "html"
+format: "markdown"
 ---
 
-<p>podobno lubisz Schönberga i skalę</p>
-<p>chromatyczną dlatego zaraz oddam ci moje</p>
-<p>półtony butelek kaucyjnych i wszystkie</p>
-<p>zakrętki żebyś już więcej nie musiał</p>
-<p>szukać ani zastanawiać się gdzie podziało</p>
-<p>się twoje centrum tonalne przed wejściem</p>
-<p>znajdziesz otwór wiesz co robić</p>
+podobno lubisz Schönberga i skalę\
+chromatyczną dlatego zaraz oddam ci moje\
+półtony butelek kaucyjnych i wszystkie\
+zakrętki żebyś już więcej nie musiał\
+szukać ani zastanawiać się gdzie podziało\
+się twoje centrum tonalne przed wejściem\
+znajdziesz otwór wiesz co robić

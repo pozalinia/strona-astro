@@ -12,25 +12,29 @@ prevPost: "zaloba-nigdy-nie-byla-taka-piekna"
 nextPost: "ziemiomorze"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "sciegnokosci"
-format: "html"
+format: "markdown"
 ---
 
-<p>w płacie, który był bydłem</p>
-<p>oddzielam kości od ścięgna</p>
-<p> </p>
-<p>mogę gotować obiad</p>
-<p>(mogę wyciąć z siebie matkę)</p>
-<p> </p>
-<p>w pokoju obok słyszę:</p>
-<p><em>lepiej się osiedlić na zachód</em></p>
-<p><em>podstawione nogi zostaną odcięte</em></p>
-<p> </p>
+w płacie, który był bydłem\
+oddzielam kości od ścięgna
+
+mogę gotować obiad\
+(mogę wyciąć z siebie matkę)
+
+w pokoju obok słyszę:\
+*lepiej się osiedlić na zachód*\
+*podstawione nogi zostaną odcięte*
+
 <p class="tekst-wciecie">starzeję się z frontem</p>
+
 <p class="tekst-wciecie">tracę komórki, tęsknię za</p>
+
 <p class="tekst-wciecie">nienarodzonym chłopcem</p>
+
 <p class="tekst-wciecie">na marne odlewałam</p>
+
 <p class="tekst-wciecie">dla niego nil na złe czasy</p>
-<p> </p>
-<p>w pokoju obok słyszę:</p>
-<p><em>zimę przetrwają najsilniejsze ssaki</em></p>
-<p>zburzyłam w sobie sobór</p>
+
+w pokoju obok słyszę:\
+*zimę przetrwają najsilniejsze ssaki*\
+zburzyłam w sobie sobór

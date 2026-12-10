@@ -71,7 +71,12 @@ const secondTitleStyle = 'text-align: center; margin-bottom: 2rem;';
     }
 
     <div class="post-layout">
-      <div class:list={['entry-wrapper content__entry layout-area-text', { 'post-poetary': template === 'poem' }]}>
+      <div
+        class:list={[
+          'entry-wrapper content__entry layout-area-text',
+          { 'post-poetary': template === 'poem', 'post-poetary--md': template === 'poem' && data.format !== 'html' },
+        ]}
+      >
         <PostBody entry={post} />
       </div>
       {showBio && author && <Bio author={author} heading={isReview ? 'h6' : 'h3'} />}
@@ -164,6 +169,12 @@ const secondTitleStyle = 'text-align: center; margin-bottom: 2rem;';
 }
 
 <style is:global>
+  .post-poetary--md p {
+    line-height: 2;
+  }
+  .post-poetary--md p + p {
+    margin-top: calc(var(--baseline) * 8 + 0.4vw);
+  }
   .post-poetary.post-poetary--end {
     mask-image: none;
     -webkit-mask-image: none;

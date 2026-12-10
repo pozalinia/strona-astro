@@ -14,6 +14,14 @@ const image = z.object({
   height: z.number().optional(),
 });
 
+const tile = z.object({
+  post: z.string(),
+  src: z.string(),
+  alt: z.string().default(''),
+  width: z.number().optional(),
+  height: z.number().optional(),
+});
+
 const posts = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/posts', generateId: fileId }),
   schema: z.object({
@@ -34,6 +42,8 @@ const posts = defineCollection({
     excludeFromHomepage: z.boolean().default(false),
     featured: z.boolean().default(false),
     featuredImage: image.optional(),
+    /** Kafelki strony numeru (zamiast ręcznego <section id="grid"> w HTML) */
+    tiles: z.array(tile).optional(),
     metaTitle: z.string().optional(),
     metaDescription: z.string().optional(),
     customTitle: z.string().optional(),

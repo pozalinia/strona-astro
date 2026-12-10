@@ -29,14 +29,14 @@ PLAN_FILE = 'plan.json'
 MAX_WIDTH = 1920
 JPEG_FROM = 600_000
 
-PH_FOREWORD = '<p>Przedmowa w przygotowaniu.</p>'
-PH_CRITIC = '<p>Tekst krytyczny w przygotowaniu.</p>'
-PH_PREMIERE = '<p>Godzina, miejsce i program wydarzenia wkrótce.</p>'
+PH_FOREWORD = 'Przedmowa w przygotowaniu.'
+PH_CRITIC = 'Tekst krytyczny w przygotowaniu.'
+PH_PREMIERE = 'Godzina, miejsce i program wydarzenia wkrótce.'
 ACCESS = (
-    '<h3>Dostępność</h3>\n'
-    '<p>Informacje o dostępności miejsca (m.in. wejście, toaleta, miejsca siedzące) podamy razem z godziną i adresem.</p>\n'
-    '<p>Jeśli potrzebujesz wsparcia, żeby wziąć udział w premierze, napisz do nas: '
-    '<a href="mailto:redakcja@xn--pozalini-p8a.pl">redakcja@pozalinią.pl</a>.</p>'
+    '### Dostępność\n\n'
+    'Informacje o dostępności miejsca (m.in. wejście, toaleta, miejsca siedzące) podamy razem z godziną i adresem.\n\n'
+    'Jeśli potrzebujesz wsparcia, żeby wziąć udział w premierze, napisz do nas: '
+    '[redakcja@pozalinią.pl](mailto:redakcja@xn--pozalini-p8a.pl).'
 )
 MONTHS = ('stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia').split()
 
@@ -131,7 +131,14 @@ def squash(text):
 
 
 def visible_html(markup):
-    return squash(html.unescape(re.sub(r'<[^>]+>', '', markup)))
+    text = re.sub(r'(?<!\\)</?[a-zA-Z][^>]*>', '', markup)
+    text = re.sub(r'(?<!\\)\[((?:\\\]|[^\]])+)\]\([^)]+\)', r'\1', text)
+    text = re.sub(r'(?m)^#{1,6}\s+', '', text)
+    text = re.sub(r'\\\n', '\n', text)
+    text = re.sub(r'(?<!\\)\*\*((?:\\\*|[^*\n])+?)(?<!\\)\*\*', r'\1', text)
+    text = re.sub(r'(?<!\\)\*((?:\\\*|[^*\n])+?)(?<!\\)\*', r'\1', text)
+    text = re.sub(r'\\([\\*_[\]#`<>.\-+])', r'\1', text)
+    return squash(html.unescape(text))
 
 
 def plain(markup):
@@ -192,6 +199,35 @@ def poem_line(text):
     return indent + re.sub(r' {2,}', lambda m: NB * len(m.group()), body)
 
 
+def md_esc(s):
+    return re.sub(r'([\\*_[\]`<>])', r'\\\1', s)
+
+
+def md_line_start(s):
+    # Zapobiega zamianie dialogów („- …”), numeracji („1. …”) czy „# ” w listy/nagłówki Markdown
+    s = re.sub(r'^([-+#])(\s)', r'\\\1\2', s)
+    s = re.sub(r'^(\d+)\.(\s)', r'\1\\.\2', s)
+    return s
+
+
+def md_inline(runs, bold=True):
+    out = ''
+    for text, fmt in runs:
+        text = text.replace('\f', '')
+        core = text.strip(BLANK)
+        if not core:
+            out += text
+            continue
+        start = text.index(core[0])
+        piece = md_esc(core)
+        if 'i' in fmt:
+            piece = f'*{piece}*'
+        if 'b' in fmt and bold:
+            piece = f'**{piece}**'
+        out += text[:start] + piece + text[start + len(core):]
+    return out
+
+
 def poem(paras, opts):
     lines, prev = [], None
     for p in paras:
@@ -210,21 +246,42 @@ def poem(paras, opts):
         if columns and p['text'].startswith(' ' * 30) and lines and lines[-1] is not None:
             lines.append(None)
         for seg in split_lines(p['runs']) if p['runs'] else [[]]:
-            if columns:
-                parts = re.split(r'[ \t\xa0]{5,}', inline(seg).strip(BLANK))
+            if cls or small:
+                parts = re.split(r'[ \t\xa0]{5,}', inline(seg).strip(BLANK)) if columns else [poem_line(inline(seg))]
+                for part in parts:
+                    if not part.strip():
+                        lines.append(None)
+                    else:
+                        lines.append(('html', f'<small>{part}</small>' if small else part, cls))
             else:
-                parts = [poem_line(inline(seg))]
-            for part in parts:
-                if not part.strip():
-                    lines.append(None)
-                else:
-                    lines.append((f'<small>{part}</small>' if small else part, cls))
+                parts = re.split(r'[ \t\xa0]{5,}', md_inline(seg).strip(BLANK)) if columns else [poem_line(md_inline(seg))]
+                for part in parts:
+                    if not part.strip():
+                        lines.append(None)
+                    else:
+                        lines.append(('md', md_line_start(part), ''))
         prev = p
     while lines and lines[0] is None:
         lines.pop(0)
     while lines and lines[-1] is None:
         lines.pop()
-    return '\n'.join(p_tag(NB) if line is None else p_tag(*line) for line in lines)
+    blocks, stanza = [], []
+
+    def flush():
+        if stanza:
+            blocks.append('\\\n'.join(stanza))
+            stanza.clear()
+
+    for line in lines:
+        if line is None:
+            flush()
+        elif line[0] == 'html':
+            flush()
+            blocks.append(p_tag(line[1], line[2]))
+        else:
+            stanza.append(line[1])
+    flush()
+    return '\n\n'.join(blocks)
 
 
 def prose(paras, opts):
@@ -244,9 +301,8 @@ def prose(paras, opts):
                 blocks.append(('gap', []))
             continue
         if p['i'] in headings:
-            blocks.append(('h4', [inline(p['runs'], bold=False).strip()]))
+            blocks.append(('h4', [md_inline(p['runs'], bold=False).strip()]))
             continue
-        line = '<br>'.join(inline(seg).strip(' \t').replace('\t', ' ') for seg in split_lines(p['runs']))
         if p['align'] in ('right', 'center'):
             kind = 'align-' + p['align']
         elif quotes and indented(p):
@@ -255,6 +311,10 @@ def prose(paras, opts):
             kind = 'verse'
         else:
             kind = 'p'
+        if kind in ('p', 'verse'):
+            line = '\\\n'.join(md_line_start(md_inline(seg).strip(' \t').replace('\t', ' ')) for seg in split_lines(p['runs']))
+        else:
+            line = '<br>'.join(inline(seg).strip(' \t').replace('\t', ' ') for seg in split_lines(p['runs']))
         if kind in ('quote', 'verse') and blocks and blocks[-1][0] == kind:
             blocks[-1][1].append(line)
         else:
@@ -263,16 +323,15 @@ def prose(paras, opts):
         blocks.pop()
     out = []
     for kind, lines in blocks:
-        text = '<br>'.join(lines)
         if kind == 'gap':
             out.append(p_tag(NB))
         elif kind == 'h4':
-            out.append(f'<h4>{text}</h4>')
+            out.append(f'#### {" ".join(lines)}')
         elif kind in ('p', 'verse'):
-            out.append(p_tag(text))
+            out.append('\\\n'.join(lines))
         else:
-            out.append(p_tag(text, 'tekst-wciecie' if kind == 'quote' else kind))
-    return '\n'.join(out)
+            out.append(p_tag('<br>'.join(lines), 'tekst-wciecie' if kind == 'quote' else kind))
+    return '\n\n'.join(out)
 
 
 def guess_template(paras):
@@ -712,8 +771,9 @@ class Importer:
                     self.differs.append(slug)
             return
         when = self.clock.strftime('%Y-%m-%dT%H:%M:00Z')
-        data = {'title': title, 'note': note, 'date': when, 'updated': when, **fields, 'format': 'html'}
-        self.repo.write(path, f'---\n{front_matter(data)}\n---\n\n{body}\n')
+        data = {'title': title, 'note': note, 'date': when, 'updated': when, **fields, 'format': 'markdown'}
+        body_block = f'\n\n{body}\n' if body else '\n'
+        self.repo.write(path, f'---\n{front_matter(data)}\n---{body_block}')
 
     def fill(self, slug, placeholder, body, until=None):
         """Podmienia zaślepkę. `until`: podmienia wszystko od początku treści do tego znacznika."""
@@ -744,17 +804,14 @@ class Importer:
         n, name, names = self.plan['numer'], self.plan['nazwa'], self.names
         date = datetime.strptime(self.plan['data'], '%Y-%m-%d')
         dotted, spoken = f'{date:%d.%m.%Y}', f'{date.day} {MONTHS[date.month - 1]} {date.year}'
-        tiles = [(names['foreword'], 'Przedmowa')] + [(s['slug'], s['nazwa']) for s in self.plan['dzialy']] \
-            + [(names['toc'], 'Spis osób autorskich')]
-        grid = ' '.join(f'<a href="/post/{slug}/">{esc(label)}</a>' for slug, label in tiles)
-        self.create(names['issue'], None if not self.first_run else f'<section id="grid">{grid}</section>',
+        self.create(names['issue'], '' if self.first_run else None,
                     f'Wydanie {n} „{name}”, {dotted}', author='admin', template='default',
                     tags=['wydania', names['tag']], mainTag='wydania', excludeFromHomepage=False, featured=True)
-        intro = '\n'.join([
-            f'<p>Zapraszamy na wydarzenie premierowe {n}. numeru czasopisma literackiego „POZa Linią”.</p>',
-            f'<p>Tym razem motywem będą „{esc(name)}”. W numerze zostaną zaprezentowane teksty '
-            f'{len(self.plan["kolejnosc"])} osób autorskich.</p>',
-            f'<p>📆 {spoken}</p>', PH_PREMIERE, ACCESS])
+        intro = '\n\n'.join([
+            f'Zapraszamy na wydarzenie premierowe {n}. numeru czasopisma literackiego „POZa Linią”.',
+            f'Tym razem motywem będą „{name}”. W numerze zostaną zaprezentowane teksty '
+            f'{len(self.plan["kolejnosc"])} osób autorskich.',
+            f'📆 {spoken}', PH_PREMIERE, ACCESS])
         premiere_new = not self.repo.post(names['premiere']).exists()
         self.create(names['premiere'], intro if premiere_new else None, f'Premiera. Wydanie {n}, {dotted}',
                     author='admin', template='default', tags=['wydarzenia', names['tag'], 'premiera'],
@@ -784,15 +841,13 @@ class Importer:
 
     def toc(self):
         texts = {t['slug']: t for s in self.plan['dzialy'] for t in s['teksty']}
-        out = ['<ul>']
+        out = []
         for name, slugs in self.plan['kolejnosc']:
-            out += [f'<li><a href="/post/authors/{self.author_slug(name)}/">{esc(name)}</a>', '<ul>']
+            out.append(f'- [{md_esc(name)}](/post/authors/{self.author_slug(name)}/)')
             for slug in slugs:
                 t = texts[slug]
                 label = f'{t["tytul"]} [{t["notatka"]}]' if t.get('notatka') else t['tytul']
-                out.append(f'<li><a href="/post/{slug}/">{esc(label)}</a></li>')
-            out += ['</ul>', '</li>']
-        out.append('</ul>')
+                out.append(f'  - [{md_esc(label)}](/post/{slug}/)')
         self.create(self.names['toc'], '\n'.join(out), f'Osoby autorskie - Wydanie {self.plan["numer"]}',
                     author='redakcja', template='default', tags=['spis-osob-autorskich', self.names['tag']],
                     mainTag='spis-osob-autorskich', excludeFromHomepage=True, customTitle='Osoby autorskie')
@@ -852,7 +907,10 @@ class Importer:
     def premiere_text(self):
         files = self.src.find(r'(^|/)premiera[^/]*\.docx$')
         if len(files) == 1:
-            if self.fill(self.names['premiere'], PH_PREMIERE, self.document(files[0]), until='<h3>Dostępność</h3>'):
+            path = self.repo.post(self.names['premiere'])
+            text = path.read_text(encoding='utf-8') if path.exists() else ''
+            until = '### Dostępność' if '### Dostępność' in text else '<h3>Dostępność</h3>'
+            if self.fill(self.names['premiere'], PH_PREMIERE, self.document(files[0]), until=until):
                 self.notes.append('zapowiedź premiery wzięta z pliku – przejrzyj i uzupełnij dostępność miejsca')
 
     def critics(self):
@@ -993,15 +1051,56 @@ class Importer:
             if not path.exists():
                 return
             text, eol = self.repo.read(path)
-            pattern = rf'<a href="/post/{re.escape(slug)}/"[^>]*>.*?</a>'
+            # Starsze numery (HTML) używały <section id="grid"> w treści; nowe używają pola `tiles` we frontmatterze
+            if '<section id="grid">' in text:
+                pattern = rf'<a href="/post/{re.escape(slug)}/"[^>]*>.*?</a>'
 
-            def tile(match):
-                old = re.search(r'alt="([^"]*)"', match.group())
-                img = final(old and html.unescape(old.group(1)))
-                return (f'<a href="/post/{slug}/" class="post__image"><img class="post__image" src="{img["src"]}" '
-                        f'alt="{html.escape(img["alt"])}" width="{img["width"]}" height="{img["height"]}"></a>')
+                def tile_html(match):
+                    old = re.search(r'alt="([^"]*)"', match.group())
+                    img = final(old and html.unescape(old.group(1)))
+                    return (f'<a href="/post/{slug}/" class="post__image"><img class="post__image" src="{img["src"]}" '
+                            f'alt="{html.escape(img["alt"])}" width="{img["width"]}" height="{img["height"]}"></a>')
 
-            self.repo.write(path, re.sub(pattern, tile, text, count=1, flags=re.S), eol)
+                self.repo.write(path, re.sub(pattern, tile_html, text, count=1, flags=re.S), eol)
+                return
+
+            head, body = text.split('\n---\n', 1)
+            order = [names['foreword']] + [s['slug'] for s in self.plan['dzialy']] + [names['toc']]
+            old_block = re.search(r'^tiles:.*(?:\n[ \t]+.*)*', head, re.M)
+            tiles = []
+            if old_block:
+                raw_tiles = old_block.group().split(':', 1)[1].strip()
+                if raw_tiles.startswith('['):
+                    tiles = json.loads(raw_tiles)
+                else:
+                    cur = None
+                    for ln in old_block.group().splitlines()[1:]:
+                        if re.match(r'^\s*-\s+', ln):
+                            cur = {}
+                            tiles.append(cur)
+                            ln = re.sub(r'^\s*-\s+', '', ln)
+                        if cur is not None and ':' in ln:
+                            k, v = ln.split(':', 1)
+                            v = v.strip()
+                            if v.startswith('"'):
+                                v = json.loads(v)
+                            elif v.isdigit():
+                                v = int(v)
+                            else:
+                                v = v.strip("'")
+                            cur[k.strip()] = v
+            existing = {t['post']: t for t in tiles if 'post' in t}
+            old_alt = existing.get(slug, {}).get('alt')
+            img = final(old_alt)
+            existing[slug] = {'post': slug, 'src': img['src'], 'alt': img['alt'],
+                              'width': img['width'], 'height': img['height']}
+            ordered = [existing[s] for s in order if s in existing]
+            for s, t in existing.items():
+                if s not in order:
+                    ordered.append(t)
+            line = 'tiles: ' + json.dumps(ordered, ensure_ascii=False)
+            head = head[:old_block.start()] + line + head[old_block.end():] if old_block else f'{head}\n{line}'
+            self.repo.write(path, f'{head}\n---\n{body}', eol)
 
 
 def image_size(source):

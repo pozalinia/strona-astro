@@ -3,9 +3,9 @@ import Base from '../../../layouts/Base.astro';
 import { smallestImage } from '../../../lib/content';
 import { getLookups, postsWithTag, tagUrl } from '../../../lib/site';
 
-const { posts, tags } = await getLookups();
+const { posts, postBySlug, tags } = await getLookups();
 const listed = tags
-  .map((tag) => ({ tag, count: postsWithTag(posts, tag.id).length }))
+  .map((tag) => ({ tag, count: postsWithTag(posts, tag.id, postBySlug).length }))
   .filter(({ count }) => count > 0)
   .sort((a, b) => a.tag.data.name.localeCompare(b.tag.data.name, 'pl', { sensitivity: 'base' }));
 ---

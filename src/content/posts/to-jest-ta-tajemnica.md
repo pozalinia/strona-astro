@@ -11,13 +11,13 @@ prevPost: "po-przebudzeniu-usmiechasz-sie-jak-pajac"
 nextPost: "w-niewoli-ale-w-domu"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "ziemiomorze"
-format: "html"
+format: "markdown"
 ---
 
-<p>Ziemia jest kulą i to jest fakt naukowy.</p>
-<p> </p>
-<p>Ale gdy dotrzemy do krawędzi włóczęgi spadamy, i to jest fakt historyczny.</p>
-<p> </p>
-<p>Zanim wzejdzie ciągłość, najpierw było falowanie i kołysanie paproci.</p>
-<p> </p>
-<p>Za ich odcięciem leży nauka, której paradygmat straszy prosto w oczy.</p>
+Ziemia jest kulą i to jest fakt naukowy.
+
+Ale gdy dotrzemy do krawędzi włóczęgi spadamy, i to jest fakt historyczny.
+
+Zanim wzejdzie ciągłość, najpierw było falowanie i kołysanie paproci.
+
+Za ich odcięciem leży nauka, której paradygmat straszy prosto w oczy.

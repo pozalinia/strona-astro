@@ -80,15 +80,15 @@ Pokazuje adresy obecne tylko po jednej stronie oraz różnice w tekście, linkac
 Panel działa pod `/admin/` i zapisuje zmiany jako commity w repozytorium, po których Cloudflare Pages
 przebudowuje stronę. Konfiguracja: `public/admin/config.yml` (pola odwzorowują `src/content.config.ts`).
 
-- **Wpisy**, **Strony** – nowe treści w edytorze rich text (zapis w Markdownie, `format: markdown`).
-- **Wpisy z Publii**, **Strony z Publii** – treści przeniesione z Publii (`format: html`) edytowane jako kod,
-  bo edytor rich text zapisuje wyłącznie Markdown i zniszczyłby formatowanie wierszy.
+- **Wpisy**, **Strony** – domyślna kolekcja (Markdown, `format: markdown`): nowe wpisy, wydarzenia i nowe numery (od Wydania 5). Edytor rich text z przełącznikiem na kod (`raw`), grupowanie po numerze wydania, dziale, szablonie i roku, link podglądu na `preview` oraz automatyczna optymalizacja obrazków (WebP, maks. 1920 px).
+- **Archiwum z Publii (HTML)** – archiwalne wydania 1–4 przeniesione z Publii (`format: html`), za separatorem na dole, edytowane jako kod, żeby nie naruszać starego formatowania.
 - **Tagi**, **Osoby autorskie** – pliki JSON; opisy i biogramy to HTML.
 - Obrazki: `/media/posts/<slug wpisu lub strony>/`, `/media/tags/<slug tagu>/`, pliki ogólne `/media/files/`.
 
 Autor/ka, dział i numer wydania wybiera się z list. „Numer wydania” pokazuje wpisy oznaczone jako
-wyróżnione (strony numerów). Numer i dział trzeba zaznaczyć także w polu „Tagi” – od tego zależą
-listy na stronach tagów.
+wyróżnione (strony numerów). Tag działu (`mainTag`) i tag wybranego numeru (`releasePost`) Astro
+dopina automatycznie – nie trzeba ich już ręcznie powtarzać w polu „Dodatkowe tagi”. Kafelki strony
+numeru można edytować w polu „Kafelki strony numeru” (`tiles`) zamiast w surowym HTML.
 
 Dopóki działa migracja z Publii, `scripts/migrate-publii.py` nadpisze zmiany zrobione w panelu –
 panelu używaj po ostatniej migracji.
