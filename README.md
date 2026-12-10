@@ -31,7 +31,7 @@ public/assets/         CSS, JS i SVG motywu
 public/media/          obrazki wraz z wariantami responsive/ wygenerowanymi przez Publii
 public/admin/          panel redakcyjny Sveltia CMS (index.html + config.yml)
 public/_worker.js      Worker Cloudflare: biogramy redakcji i patronaty z Google Sheets
-scripts/               migracja z Publii i porównanie z Publii
+scripts/               nowy numer (numer.py, opis w NOWY-NUMER.md); migracja z Publii
 tests/                 testy (`npm test`): wybór strumienia GA wg domeny
 ```
 
