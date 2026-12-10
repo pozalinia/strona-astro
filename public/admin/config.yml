@@ -9,14 +9,14 @@
 #   - Teksty numerów (wiersze, recenzje, proza, przedmowy, spisy osób)
 # Archiwalne treści przeniesione z Publii (format: html) są na dole za separatorem.
 
-app_title: POZa Linią – redakcja (test cms-propozycja)
-# Tymczasowo pod gałąź testową – przed scaleniem do preview zmień z powrotem na preview
-site_url: https://cms-propozycja.strona-astro.pages.dev
+app_title: POZa Linią – redakcja
+# Podgląd prowadzi na gałąź preview, na którą zapisuje CMS
+site_url: https://preview.strona-astro.pages.dev
 
 backend:
   name: github
   repo: pozalinia/strona-astro
-  branch: cms-propozycja
+  branch: preview
   base_url: https://sveltia-cms-auth.ga-an7213.workers.dev
 
 # Pliki ogólne (loga, dokumenty) – jak w Publii: /media/files/<plik>

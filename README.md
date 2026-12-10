@@ -96,19 +96,13 @@ panelu używaj po ostatniej migracji.
 Lokalnie bez logowania: `npm run dev`, potem `http://localhost:4321/admin/index.html` (serwer deweloperski
 Astro nie otwiera `index.html` dla samego `/admin/`) i „Pracuj z lokalnym repozytorium” (Chrome lub Edge).
 
-### Logowanie przez GitHub (jednorazowo)
+### Logowanie przez GitHub (wdrożone)
 
-1. Wdróż Workera [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) na Cloudflare Workers
-   i zanotuj jego adres `https://sveltia-cms-auth.<SUBDOMENA>.workers.dev`.
-2. Zarejestruj aplikację OAuth na <https://github.com/settings/applications/new> (dla organizacji:
-   ustawienia organizacji `pozalinia` → Developer settings → OAuth Apps). Authorization callback URL:
-   `<adres Workera>/callback`. Wygeneruj Client Secret.
-3. W ustawieniach Workera (Settings → Variables) dodaj `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`
-   (jako sekret) i `ALLOWED_DOMAINS` = `pozalinia.pl`.
-4. W `public/admin/config.yml` odkomentuj `base_url` i wpisz adres Workera.
-
-Bez Workera można zalogować się tokenem GitHub („Sign In with Token”). Osoby z redakcji potrzebują
-uprawnień do zapisu w repozytorium `pozalinia/strona-astro`.
+Logowanie w panelu działa przez wdrożony Worker [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth)
+(`https://sveltia-cms-auth.ga-an7213.workers.dev`, wpisany jako `base_url` w `public/admin/config.yml`)
+połączony z aplikacją GitHub App zainstalowaną wyłącznie na repozytorium `pozalinia/strona-astro`.
+Osoby z redakcji potrzebują uprawnień do zapisu w repozytorium `pozalinia/strona-astro` i logują się
+przyciskiem „Sign In with GitHub” (bez ręcznych tokenów).
 
 ## Wdrożenie (Cloudflare Pages)
 
