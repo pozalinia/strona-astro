@@ -1,0 +1,22 @@
+name: Kontrola strony i CMS
+
+on:
+  push:
+    branches: [preview, cms-propozycja]
+  pull_request:
+    branches: [main, preview]
+
+jobs:
+  verify:
+    name: Testy, build Astro i kontrola linków
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run check

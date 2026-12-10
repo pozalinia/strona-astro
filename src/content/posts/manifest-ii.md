@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "manifest II"
 date: "2026-12-07T10:05:00Z"
 updated: "2026-12-07T10:05:00Z"
@@ -7,8 +8,6 @@ template: "poem"
 tags: ["wydanie-5-krainy", "zrodlociecie"]
 mainTag: "zrodlociecie"
 excludeFromHomepage: true
-prevPost: "zrodlociecie"
-nextPost: "projektanci-mody-apeluja"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "zrodlociecie"
 format: "markdown"

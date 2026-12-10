@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "nie wypada używać nazwisk"
 date: "2026-12-07T10:29:00Z"
 updated: "2026-12-07T10:29:00Z"
@@ -7,8 +8,6 @@ template: "poem"
 tags: ["wydanie-5-krainy", "transfer"]
 mainTag: "transfer"
 excludeFromHomepage: true
-prevPost: "kraina-czarow"
-nextPost: "wklad-wlasny"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "transfer"
 format: "markdown"

@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "Paznokieć"
 date: "2026-12-07T10:10:00Z"
 updated: "2026-12-07T10:10:00Z"
@@ -7,8 +8,6 @@ template: "review"
 tags: ["wydanie-5-krainy", "sciegnokosci"]
 mainTag: "sciegnokosci"
 excludeFromHomepage: true
-prevPost: "sciegnokosci"
-nextPost: "zaloba-nigdy-nie-byla-taka-piekna"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "sciegnokosci"
 format: "markdown"

@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "Widmo głodu na przednówku"
 date: "2026-12-07T10:34:00Z"
 updated: "2026-12-07T10:34:00Z"
@@ -7,8 +8,6 @@ template: "review"
 tags: ["wydanie-5-krainy", "transfer"]
 mainTag: "transfer"
 excludeFromHomepage: true
-prevPost: "wieze"
-nextPost: "marzenie-o-wysokosciach"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "transfer"
 format: "markdown"

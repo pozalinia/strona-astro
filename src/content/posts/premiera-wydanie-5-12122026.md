@@ -1,4 +1,5 @@
 ---
+kind: "event"
 title: "Premiera. Wydanie 5, 12.12.2026"
 date: "2026-12-07T10:02:00Z"
 updated: "2026-12-07T10:02:00Z"

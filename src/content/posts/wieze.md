@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "Wieże"
 date: "2026-12-07T10:33:00Z"
 updated: "2026-12-07T10:33:00Z"
@@ -7,8 +8,6 @@ template: "poem"
 tags: ["wydanie-5-krainy", "transfer"]
 mainTag: "transfer"
 excludeFromHomepage: true
-prevPost: "gris"
-nextPost: "widmo-glodu-na-przednowku"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "transfer"
 format: "markdown"

@@ -25,6 +25,8 @@ const tile = z.object({
 const posts = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/posts', generateId: fileId }),
   schema: z.object({
+    /** Rodzaj nowego wpisu w CMS (rozdziela Wydania, Wydarzenia i Teksty numerów) */
+    kind: z.enum(['issue', 'event', 'text']).optional(),
     publiiId: z.number().optional(),
     title: z.string(),
     /** Notatka przy tytule (np. ***): w CMS i na listach wpisów w [nawiasie] */
@@ -44,6 +46,10 @@ const posts = defineCollection({
     featuredImage: image.optional(),
     /** Kafelki strony numeru (zamiast ręcznego <section id="grid"> w HTML) */
     tiles: z.array(tile).optional(),
+    /** Kolejność czytania numeru (automatycznie wyznacza strzałki ◁ ▷ dla wymienionych wpisów) */
+    readingOrder: z.array(z.string()).optional(),
+    /** Opcjonalne motto nad wierszem (wyświetlane drobnym drukiem po prawej) */
+    epigraph: z.string().optional(),
     metaTitle: z.string().optional(),
     metaDescription: z.string().optional(),
     customTitle: z.string().optional(),

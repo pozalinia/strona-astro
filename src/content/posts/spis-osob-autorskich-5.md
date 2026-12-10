@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "Osoby autorskie - Wydanie 5"
 date: "2026-12-07T10:39:00Z"
 updated: "2026-12-07T10:39:00Z"
@@ -7,6 +8,7 @@ template: "default"
 tags: ["spis-osob-autorskich", "wydanie-5-krainy"]
 mainTag: "spis-osob-autorskich"
 excludeFromHomepage: true
+releasePost: "wydanie-5-krainy-12122026"
 customTitle: "Osoby autorskie"
 format: "markdown"
 ---

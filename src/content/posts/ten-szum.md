@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "ten szum"
 date: "2026-12-07T10:26:00Z"
 updated: "2026-12-07T10:26:00Z"
@@ -7,8 +8,6 @@ template: "poem"
 tags: ["wydanie-5-krainy", "transfer"]
 mainTag: "transfer"
 excludeFromHomepage: true
-prevPost: "to-mieso"
-nextPost: "hipertrofia"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "transfer"
 format: "markdown"

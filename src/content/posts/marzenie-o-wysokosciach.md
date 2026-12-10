@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "MARZENIE O WYSOKOŚCIACH"
 date: "2026-12-07T10:35:00Z"
 updated: "2026-12-07T10:35:00Z"
@@ -7,8 +8,6 @@ template: "review"
 tags: ["wydanie-5-krainy", "transfer"]
 mainTag: "transfer"
 excludeFromHomepage: true
-prevPost: "widmo-glodu-na-przednowku"
-nextPost: "poza-kategoria"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "transfer"
 format: "markdown"
@@ -100,7 +99,12 @@ Twoje nowe życie zaczyna się od bólu skroni. Albo gdzieś za uchem. Nie umies
 
 Za dwadzieścia czy trzydzieści lat spotkasz szeregowca. Uciekiniera. Nie pobije cię. Wręcz przeciwnie. Uklęknie, by objąć twoje zimne ciało. Będzie ryczeć jak baba. Łzy spłyną mu po policzkach, długie szare ślady. Brudna gęba nad brudną gębą. Tylko oczy mu zajaśnieją. Zbudzi cię jednak nie światło a dźwięk. Trzask krótkofalówki, a potem nadzwyczaj czysty głos.
 
-<p class="tekst-wciecie"><em>Chyżej, chyżej, posłuchajcie!</em><br><em>Wyżni, nadolni, domowi, zapolni.</em><br><em>Co się przydarzyło tej świętej niedzieli.</em><br><em>Mamy króla ubogiego, ale wielce poczciwego.</em><br><em>Ukradli mu tysiąc wołów</em><br><em>Z próżnego dworu.</em></p>
+> *Chyżej, chyżej, posłuchajcie!*\
+> *Wyżni, nadolni, domowi, zapolni.*\
+> *Co się przydarzyło tej świętej niedzieli.*\
+> *Mamy króla ubogiego, ale wielce poczciwego.*\
+> *Ukradli mu tysiąc wołów*\
+> *Z próżnego dworu.*
 
 Rozpoznajesz te słowa. Dlaczego? Skąd je znasz? Ziemia zatyka ci uszy, więc jak… Może i ten chłoptaś, zgubiwszy się między klatkami, wpadł na ciebie przypadkiem? Jego krótkofalówka odbiera sygnały z innych scen.
 

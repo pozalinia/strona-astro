@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "Jak złapać (za nogi) uciekającą spójność albo jak ją dogonić? Na podstawie „Fontann” Alicji Dydyny"
 date: "2026-12-07T10:37:00Z"
 updated: "2026-12-07T10:37:00Z"
@@ -7,8 +8,6 @@ template: "review"
 tags: ["recenzje", "wydanie-5-krainy", "poza-kategoria"]
 mainTag: "poza-kategoria"
 excludeFromHomepage: true
-prevPost: "poza-kategoria"
-nextPost: "o-piesniach-niczyich"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "poza-kategoria"
 format: "markdown"
@@ -32,11 +31,16 @@ Spójność w „Fontannach” rozgrywa się właśnie między pozwoleniem sobie
 
 Patyk podrzucony do lasu – coś niepotrzebnego? „Fontanny” nie są o spójności, dlaczego więc się w nich pojawia eksplicytnie? Chodzi zatem o wspomniane napięcie, ale nie na poziomie całej książki (nie jako tematu zasadniczego ani jako relacji między utworami), lecz danego utworu. Czytelne jest to, że wiersze niosą ze sobą komunikaty zgoła inne od mówienia o samej możliwości komunikacji lub nie. Po pierwsze, nie można stwierdzić, żeby „Fontanny” głównie interesowały się problemem przekazywania znaczenia jako takiego ani tym bardziej stwierdzały, że komunikat jest niemożliwy. Kontrargumentem mógłby być wiersz „tyle jąkania o kliszach” („to zwykłe cieniutkie karteczki \[…\] / by wzeszły ci znaki, którymi zapytasz / \[…\] dlaczego nie śpię, bo przecież nie pada, / ty nie przychodzisz, a ja nie wyświetlam połowy”), ale kliszą może być sama opisana w wierszu niekomunikacja lub trywialna komunikacja, tj. zużycie takiego ujęcia, problemu (stąd może też jąkanie, które jest upartym, nieświadomym powtarzaniem), a nie sugestia, że jedynie klisze są dostępne w toku komunikacji. Po drugie, często tam, gdzie w wierszu pisze się o narastającym ciągu słów czy zdarzeń, zdaje się to być nieodzowne dla istnienia innych tematów w takim wierszu; jako przykład: „coma” (przecinek, śpiączka) – poniżej fragmenty:
 
-<p class="tekst-wciecie">mam głowę tasiemca i nie mów mi reszty, wystarczy pół dupy zza krzaka,<br>zostaw tamto po przecinku,<br>daj pospać pod miedzą […], bo nie da się płukać z palności,<br>[…]<br>[S]egmentu-[S]egmentu-[S]egmentu-[S]egmentu-[S]egmentu-[S]egmentu-[S]egmentu<br>[…]</p>
+> mam głowę tasiemca i nie mów mi reszty, wystarczy pół dupy zza krzaka,\
+> zostaw tamto po przecinku,\
+> daj pospać pod miedzą \[…\], bo nie da się płukać z palności,\
+> \[…\]\
+> \[S\]egmentu-\[S\]egmentu-\[S\]egmentu-\[S\]egmentu-\[S\]egmentu-\[S\]egmentu-\[S\]egmentu\
+> \[…\]
 
 <p class="align-right">-możesz po mnie chodzić łukiem,</p>
 
-<p class="tekst-wciecie">wystarczy pół dupy zza krzaka, a reszty nie trzeba, nie ma miejsca po przecinku,</p>
+> wystarczy pół dupy zza krzaka, a reszty nie trzeba, nie ma miejsca po przecinku,
 
 To już nie po prostu pewna abstrakcyjna idea niekończącego się ciągu, ale jednorodne (przypominające tasiemca czy poparzone – „palność”) ciało (życie), o którym mówi się z użyciem właśnie idei ciągu. Jednorodne w znaczeniu: mające dać się opisać w całości regułą wywiedzioną z fragmentu, choć musi być to upraszczające i tym samym trwające w nieskończoność (suma uproszczeń nic tu nie da). Ciąg tych samych słów, to raz wymówione jakieś (przypadkowe) „teraz” i już stale powtarzane, odbiera ciału (życiu) potencjalność, redukuje je do czegoś, czym nie jest (a co zaistniało „teraz”, przykryło inne możliwości, czyli: możliwości w ogóle). To by znaczyło: nieustający ciąg skojarzeniowy, ruch samego języka – czy on pozwala realizować się innym tematom, tematom narzucanym nurtowi języka, utrzymującym go w ramach? Lub: potencjalność konkretnego ciała, życia – musi to być potencjalność wynikająca ze złączenia ciągu asocjacyjnego (potencjalność) oraz ram (czyli właśnie danego ciała, życia). O tę spójność chodzi, w tym o dokonujące się tu odwrócenie: wiersz oparty wyłącznie na asocjacjach w sposób doskonały, realizujący samą przypadkowość, byłby jednorodny w tym sensie, że nie pozwalałby dokonywać rozróżnień, powiedzieć „tego”, a nie „czegoś innego”. Przy czym chodzi o to, co chciało się powiedzieć, a nie o to, co powiedziane (się powiedziało), bo nawet jeśli przypadek wytwarza konkret, nie jest to konkret, który można nazwać „swoim” („pół dupy zza krzaka” może być wystarczające do stworzenia jakiejś historii, ale na pewno nie jest wystarczające temu konkretnemu ciału do stworzenia historii o tym konkretnym ciele).
 

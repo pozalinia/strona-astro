@@ -60,11 +60,27 @@ export async function getPages() {
 
 export async function getLookups() {
   const [posts, tags, authors] = await Promise.all([getPosts(), getCollection('tags'), getCollection('authors')]);
+  const postBySlug = new Map(posts.map((post) => [post.id, post]));
+
+  // Automatyczna nawigacja ◁ ▷ wyliczana z pola `readingOrder` na stronach numerów
+  const orderNavBySlug = new Map<string, { prev?: Post; next?: Post; release: Post }>();
+  for (const issue of posts) {
+    const order = issue.data.readingOrder;
+    if (!order?.length) continue;
+    for (let i = 0; i < order.length; i++) {
+      const slug = order[i];
+      const prev = i === 0 ? issue : postBySlug.get(order[i - 1]);
+      const next = i === order.length - 1 ? issue : postBySlug.get(order[i + 1]);
+      orderNavBySlug.set(slug, { prev, next, release: issue });
+    }
+  }
+
   return {
     posts,
     tags,
     authors,
-    postBySlug: new Map(posts.map((post) => [post.id, post])),
+    postBySlug,
+    orderNavBySlug,
     postByPubliiId: new Map(
       posts.flatMap((post) => (post.data.publiiId === undefined ? [] : [[post.data.publiiId, post] as const])),
     ),

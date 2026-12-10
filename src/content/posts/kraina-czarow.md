@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "Kraina czarów"
 date: "2026-12-07T10:28:00Z"
 updated: "2026-12-07T10:28:00Z"
@@ -7,8 +8,6 @@ template: "review"
 tags: ["wydanie-5-krainy", "transfer"]
 mainTag: "transfer"
 excludeFromHomepage: true
-prevPost: "hipertrofia"
-nextPost: "nie-wypada-uzywac-nazwisk"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "transfer"
 format: "markdown"

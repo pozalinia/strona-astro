@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "Projektanci mody apelują o przestrzeganie zasad sanitarnych spożywania posiłków w miejscach publicznych a tak w ogóle są święta"
 date: "2026-12-07T10:06:00Z"
 updated: "2026-12-07T10:06:00Z"
@@ -7,18 +8,14 @@ template: "poem"
 tags: ["wydanie-5-krainy", "zrodlociecie"]
 mainTag: "zrodlociecie"
 excludeFromHomepage: true
-prevPost: "manifest-ii"
-nextPost: "cierpi-moje-cialo"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "zrodlociecie"
+epigraph: |
+  (- Chcielibyśmy cię zobaczyć w stroju kąpielowym!
+  - Mogę sprawdzić, czy są prawdziwe?)
+  zasłyszane w Top Model
 format: "markdown"
 ---
-
-<p class="align-right" style="white-space: normal; padding-right: 15%"><small>(- Chcielibyśmy cię zobaczyć w stroju kąpielowym!</small></p>
-
-<p class="align-right" style="white-space: normal; padding-right: 15%"><small>- Mogę sprawdzić, czy są prawdziwe?)</small></p>
-
-<p class="align-right" style="white-space: normal; padding-right: 15%"><small>zasłyszane w Top Model</small></p>
 
 Gdy śliczna panna syna kołysała\
 nadeszła pora karmienia\

@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "To jest ta tajemnica?"
 date: "2026-12-07T10:19:00Z"
 updated: "2026-12-07T10:19:00Z"
@@ -7,8 +8,6 @@ template: "poem"
 tags: ["wydanie-5-krainy", "ziemiomorze"]
 mainTag: "ziemiomorze"
 excludeFromHomepage: true
-prevPost: "po-przebudzeniu-usmiechasz-sie-jak-pajac"
-nextPost: "w-niewoli-ale-w-domu"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "ziemiomorze"
 format: "markdown"

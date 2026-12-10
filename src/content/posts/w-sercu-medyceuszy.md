@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "W SERCU MEDYCEUSZY"
 date: "2026-12-07T10:22:00Z"
 updated: "2026-12-07T10:22:00Z"
@@ -7,8 +8,6 @@ template: "poem"
 tags: ["wydanie-5-krainy", "ziemiomorze"]
 mainTag: "ziemiomorze"
 excludeFromHomepage: true
-prevPost: "ekosystem-nauk-scislych-zmeczyl-mnie"
-nextPost: "republika-bobrow"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "ziemiomorze"
 format: "markdown"

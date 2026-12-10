@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "W niewoli, ale w domu"
 date: "2026-12-07T10:20:00Z"
 updated: "2026-12-07T10:20:00Z"
@@ -7,8 +8,6 @@ template: "review"
 tags: ["wydanie-5-krainy", "ziemiomorze"]
 mainTag: "ziemiomorze"
 excludeFromHomepage: true
-prevPost: "to-jest-ta-tajemnica"
-nextPost: "ekosystem-nauk-scislych-zmeczyl-mnie"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "ziemiomorze"
 format: "markdown"

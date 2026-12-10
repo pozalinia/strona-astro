@@ -80,15 +80,15 @@ Pokazuje adresy obecne tylko po jednej stronie oraz różnice w tekście, linkac
 Panel działa pod `/admin/` i zapisuje zmiany jako commity w repozytorium, po których Cloudflare Pages
 przebudowuje stronę. Konfiguracja: `public/admin/config.yml` (pola odwzorowują `src/content.config.ts`).
 
-- **Wpisy**, **Strony** – domyślna kolekcja (Markdown, `format: markdown`): nowe wpisy, wydarzenia i nowe numery (od Wydania 5). Edytor rich text z przełącznikiem na kod (`raw`), grupowanie po numerze wydania, dziale, szablonie i roku, link podglądu na `preview` oraz automatyczna optymalizacja obrazków (WebP, maks. 1920 px).
-- **Archiwum z Publii (HTML)** – archiwalne wydania 1–4 przeniesione z Publii (`format: html`), za separatorem na dole, edytowane jako kod, żeby nie naruszać starego formatowania.
-- **Tagi**, **Osoby autorskie** – pliki JSON; opisy i biogramy to HTML.
+- **Wydania**, **Wydarzenia**, **Teksty numerów**, **Strony** – domyślne kolekcje (Markdown, `format: markdown`, rozdzielone polem `kind`): każda ma formularz dopasowany do roli, edytor rich text z przełącznikiem na kod (`raw`), wymagany `alt` (WCAG), blokadę wklejania zewnętrznych URL-i obrazków (`choose_url: false`) i automatyczną kompresję do WebP (maks. 1920 px).
+- **Menu i ustawienia** – edycja pozycji menu głównego (`src/data/menu.json`) bez grzebania w kodzie.
+- **Tagi**, **Osoby autorskie** – pliki JSON (`delete: false`, żeby nie zerwać odwołań).
+- **Archiwum z Publii (HTML)** – archiwalne wydania 1–4 przeniesione z Publii (`format: html`, `create: false`, `delete: false`), za separatorem na dole, edytowane jako kod.
 - Obrazki: `/media/posts/<slug wpisu lub strony>/`, `/media/tags/<slug tagu>/`, pliki ogólne `/media/files/`.
 
-Autor/ka, dział i numer wydania wybiera się z list. „Numer wydania” pokazuje wpisy oznaczone jako
-wyróżnione (strony numerów). Tag działu (`mainTag`) i tag wybranego numeru (`releasePost`) Astro
-dopina automatycznie – nie trzeba ich już ręcznie powtarzać w polu „Dodatkowe tagi”. Kafelki strony
-numeru można edytować w polu „Kafelki strony numeru” (`tiles`) zamiast w surowym HTML.
+Na stronie wydania (kolekcja **Wydania**) ustawiasz zarówno **Kafelki strony numeru** (`tiles`), jak i **Kolejność czytania ◁ ▷** (`readingOrder`) – strzałki poprzedni/następny w tekstach numeru wyliczają się stąd automatycznie. Tag działu (`mainTag`) i tag wybranego numeru (`releasePost`) Astro dopina automatycznie, więc nie trzeba ich dublować w polu „Dodatkowe tagi”.
+
+Przy każdym pushu na `preview` i PR do `main` GitHub Actions (`.github/workflows/ci.yml`) uruchamia `npm test`, `npm run build` oraz `npm run check` (kontrola `config.yml`, relacji, WCAG i wszystkich linków w `dist/`).
 
 Dopóki działa migracja z Publii, `scripts/migrate-publii.py` nadpisze zmiany zrobione w panelu –
 panelu używaj po ostatniej migracji.

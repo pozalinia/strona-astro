@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "Algorytm nas lubi"
 date: "2026-12-07T10:14:00Z"
 updated: "2026-12-07T10:14:00Z"
@@ -7,8 +8,6 @@ template: "review"
 tags: ["wydanie-5-krainy", "ziemiomorze"]
 mainTag: "ziemiomorze"
 excludeFromHomepage: true
-prevPost: "ziemiomorze"
-nextPost: "dwie-malpy-bruegla"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "ziemiomorze"
 format: "markdown"

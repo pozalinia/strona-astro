@@ -3,9 +3,11 @@
 # Pola odwzorowują schematy z src/content.config.ts.
 # Po zmianie schematu zaktualizuj też ten plik.
 #
-# Nowe wpisy i nowe numery korzystają z Markdowna (kolekcja „Wpisy”, domyślna).
-# Archiwalne treści przeniesione z Publii (format: html) są na dole za separatorem,
-# w trybie kodu HTML, żeby edytor rich text nie naruszał starego formatowania.
+# Nowe treści (format: markdown) podzielone są wg roli na 3 proste kolekcje:
+#   - Wydania (strony numerów z kafelkami i kolejnością czytania ◁ ▷)
+#   - Wydarzenia (premiery, spotkania autorskie)
+#   - Teksty numerów (wiersze, recenzje, proza, przedmowy, spisy osób)
+# Archiwalne treści przeniesione z Publii (format: html) są na dole za separatorem.
 
 app_title: POZa Linią – redakcja (test cms-propozycja)
 # Tymczasowo pod gałąź testową – przed scaleniem do preview zmień z powrotem na preview
@@ -49,139 +51,59 @@ output:
 
 collections:
   # ---------------------------------------------------------------------------
-  # Wpisy (domyślna kolekcja – Markdown, nowe wpisy i nowe numery)
+  # Wydania (strony numerów – kafelki i kolejność czytania w jednym miejscu)
   # ---------------------------------------------------------------------------
-  - name: wpisy
-    label: Wpisy
-    label_singular: Wpis
-    description: Wpisy i nowe numery w Markdownie (edytor rich text + przełącznik kodu).
+  - name: wydania
+    label: Wydania
+    label_singular: Wydanie
+    description: Strony głównych numerów czasopisma (okładka, kafelki działów i kolejność czytania ◁ ▷).
     folder: src/content/posts
     extension: md
     format: yaml-frontmatter
     filter:
-      field: format
-      value: [markdown, null]
+      field: kind
+      value: issue
+    delete: false
     identifier_field: title
     slug: "{{slug}}"
     preview_path: "post/{{slug}}/"
-    summary: "{{title}}{{note | ternary('  ·  ', '')}}{{note | default('')}}"
-    sortable_fields: &post_sortable_fields [date, title, author, releasePost, mainTag]
-    view_filters: &post_view_filters
-      - label: Strony numerów
-        field: featured
-        pattern: true
-      - label: Wiersze
-        field: template
-        pattern: poem
-      - label: Recenzje
-        field: template
-        pattern: review
-      - label: Teksty
-        field: template
-        pattern: text
-      - label: Wydarzenia / domyślne
-        field: template
-        pattern: default
-      - label: Szkice
-        field: draft
-        pattern: true
-      - label: Ukryte
-        field: hidden
-        pattern: true
-    view_groups: &post_view_groups
-      - label: Numer wydania
-        field: releasePost
-      - label: Dział
-        field: mainTag
-      - label: Szablon
-        field: template
-      - label: Rok
-        field: date
-        pattern: '\d{4}'
-    # Obrazki wpisu w jego katalogu, jak w Publii: /media/posts/<katalog wpisu>/<plik>
+    summary: "{{title}}"
+    sortable_fields: [date, title]
     media_folder: /public/media/posts/{{slug}}
     public_folder: /media/posts/{{slug}}
     fields:
       - name: title
-        label: Tytuł
+        label: Tytuł numeru
         widget: string
-      - name: note
-        label: Notatka redakcyjna
-        widget: string
-        required: false
-        hint: "Pokazuje się w CMS obok tytułu oraz na listach na stronie w nawiasie kwadratowym, np. *** [pierwszy wers]. Nie widać jej na stronie samego tekstu."
-      - name: author
-        label: Autor/ka
-        widget: relation
-        collection: autorzy
-        value_field: "{{slug}}"
-        search_fields: [name]
-        display_fields: [name]
+        hint: "Np. Wydanie 6 „Tytuł”, 20.03.2027"
       - name: date
         label: Data publikacji
         widget: datetime
-      - name: template
-        label: Szablon
-        widget: select
-        default: default
-        options:
-          - label: Domyślny (strona numeru, wydarzenie, spis osób)
-            value: default
-          - label: Wiersz
-            value: poem
-          - label: Recenzja / proza
-            value: review
-          - label: Tekst (np. przedmowa)
-            value: text
-      - name: releasePost
-        label: Numer wydania
-        widget: relation
-        collection: wpisy-indeks
-        value_field: "{{slug}}"
-        search_fields: [title]
-        display_fields: [title]
-        filters:
-          - field: featured
-            values: [true]
-        required: false
-        hint: "Link do strony numeru w dolnej nawigacji. Tag tego numeru dopina się automatycznie."
-      - name: mainTag
-        label: Dział
-        widget: relation
-        collection: tagi
-        value_field: "{{slug}}"
-        search_fields: [name]
-        display_fields: [name]
-        required: false
-        hint: "Grafika tego tagu jest nagłówkiem wiersza, recenzji i tekstu. Tag działu dopina się automatycznie."
       - name: tags
-        label: Dodatkowe tagi
+        label: Tagi (zaznacz „Wydania” i tag tego numeru)
         widget: relation
         collection: tagi
         value_field: "{{slug}}"
         search_fields: [name]
         display_fields: [name]
         multiple: true
-        required: false
-        hint: "Np. „recenzje”, „wydarzenia”, „premiera”. Działu ani numeru wydania nie trzeba tu powtarzać."
-      - name: body
-        label: Treść
-        widget: richtext
-        modes: [rich_text, raw]
-      - &image_field
+        default: [wydania]
+      - &image_field_strict
         name: featuredImage
-        label: Obrazek wyróżniający
+        label: Okładka / obrazek wyróżniający
         widget: object
         collapsed: true
         required: false
         fields:
           - name: src
-            label: Plik
+            label: Plik (upload – bez zewnętrznych linków)
             widget: image
+            choose_url: false
           - name: alt
-            label: Tekst alternatywny
+            label: Tekst alternatywny (WCAG – wymagany)
             widget: string
-            required: false
+            required: true
+            hint: "Opisz krótko, co widać na grafice (wymóg dostępności WCAG 2.1 AA)."
           - name: caption
             label: Podpis
             widget: string
@@ -207,7 +129,7 @@ collections:
         collapsed: true
         required: false
         summary: "{{fields.post}}"
-        hint: "Tylko dla strony numeru – zastępuje ręczny HTML siatki działów. Kolejność można przeciągać."
+        hint: "Kolejność kafelków można przeciągać. Zastępuje ręczny kod HTML."
         fields:
           - name: post
             label: Docelowy wpis (przedmowa, dział, spis osób)
@@ -219,9 +141,11 @@ collections:
           - name: src
             label: Grafika kafelka
             widget: image
+            choose_url: false
           - name: alt
-            label: Tekst alternatywny
+            label: Tekst alternatywny (WCAG – wymagany)
             widget: string
+            required: true
           - name: width
             label: Szerokość (px)
             widget: number
@@ -232,41 +156,295 @@ collections:
             widget: number
             value_type: int
             required: false
+      - name: readingOrder
+        label: Kolejność czytania (strzałki ◁ ▷)
+        widget: relation
+        collection: wpisy-indeks
+        value_field: "{{slug}}"
+        search_fields: [title]
+        display_fields: [title]
+        multiple: true
+        required: false
+        hint: "Wszystkie teksty numeru w kolejności czytania. Strzałki ◁ ▷ wyliczają się stąd automatycznie – nie trzeba ich przepinać w każdym wpisie osobno."
+      - name: body
+        label: Dodatkowa treść pod kafelkami (opcjonalna)
+        widget: richtext
+        modes: [rich_text, raw]
+        required: false
       - name: draft
         label: Szkic
         widget: boolean
         default: false
-        hint: "Szkic nie ma strony na witrynie."
       - name: hidden
-        label: Ukryty
+        label: Ukryty (przed premierą)
         widget: boolean
         default: false
-        hint: "Wpis ma swoją stronę, ale nie pojawia się na listach (np. numer przed premierą)."
+      - name: excludeFromHomepage
+        label: Poza stroną główną
+        widget: boolean
+        default: false
+      - &meta_title_field
+        name: metaTitle
+        label: Tytuł SEO
+        widget: string
+        required: false
+      - &meta_description_field
+        name: metaDescription
+        label: Opis SEO
+        widget: text
+        required: false
+        hint: "Puste = pierwsze 45 słów treści."
+      - name: updated
+        label: Data aktualizacji
+        widget: datetime
+        required: false
+      - name: author
+        widget: hidden
+        default: admin
+      - name: mainTag
+        widget: hidden
+        default: wydania
+      - name: template
+        widget: hidden
+        default: default
+      - name: featured
+        widget: hidden
+        default: true
+      - name: kind
+        widget: hidden
+        default: issue
+      - name: format
+        widget: hidden
+        default: markdown
+
+  # ---------------------------------------------------------------------------
+  # Wydarzenia (premiery, spotkania autorskie)
+  # ---------------------------------------------------------------------------
+  - name: wydarzenia
+    label: Wydarzenia
+    label_singular: Wydarzenie
+    description: Zapowiedzi premier, spotkań autorskich i wydarzeń redakcyjnych.
+    folder: src/content/posts
+    extension: md
+    format: yaml-frontmatter
+    filter:
+      field: kind
+      value: event
+    identifier_field: title
+    slug: "{{slug}}"
+    preview_path: "post/{{slug}}/"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    view_filters:
+      - label: Szkice
+        field: draft
+        pattern: true
+      - label: Ukryte
+        field: hidden
+        pattern: true
+    media_folder: /public/media/posts/{{slug}}
+    public_folder: /media/posts/{{slug}}
+    fields:
+      - name: title
+        label: Tytuł wydarzenia
+        widget: string
+      - name: date
+        label: Data publikacji
+        widget: datetime
+      - name: mainTag
+        label: Główny tag
+        widget: relation
+        collection: tagi
+        value_field: "{{slug}}"
+        search_fields: [name]
+        display_fields: [name]
+        default: wydarzenia
+      - name: tags
+        label: Dodatkowe tagi
+        widget: relation
+        collection: tagi
+        value_field: "{{slug}}"
+        search_fields: [name]
+        display_fields: [name]
+        multiple: true
+        required: false
+        default: [wydarzenia]
+        hint: "Np. „premiera”, „spotkanie-autorskie”, tag konkretnego wydania."
+      - name: body
+        label: Opis wydarzenia
+        widget: richtext
+        modes: [rich_text, raw]
+      - *image_field_strict
+      - name: draft
+        label: Szkic
+        widget: boolean
+        default: false
+      - name: hidden
+        label: Ukryte
+        widget: boolean
+        default: false
       - name: excludeFromHomepage
         label: Poza stroną główną
         widget: boolean
         default: true
       - name: featured
-        label: Wyróżniony (strona numeru)
+        label: Wyróżnione
         widget: boolean
         default: false
-        hint: "Wyróżnione wpisy pojawiają się do wyboru w polu „Numer wydania”."
-      - name: prevPost
-        label: Poprzedni wpis (◁)
+      - *meta_title_field
+      - *meta_description_field
+      - name: updated
+        label: Data aktualizacji
+        widget: datetime
+        required: false
+      - name: author
+        widget: hidden
+        default: admin
+      - name: template
+        widget: hidden
+        default: default
+      - name: kind
+        widget: hidden
+        default: event
+      - name: format
+        widget: hidden
+        default: markdown
+
+  # ---------------------------------------------------------------------------
+  # Teksty numerów (wiersze, recenzje, proza, przedmowy, spisy osób)
+  # ---------------------------------------------------------------------------
+  - name: teksty
+    label: Teksty numerów
+    label_singular: Tekst
+    description: Wiersze, proza, recenzje, przedmowy i spisy osób autorskich (Markdown).
+    folder: src/content/posts
+    extension: md
+    format: yaml-frontmatter
+    filter:
+      field: kind
+      value: text
+    identifier_field: title
+    slug: "{{slug}}"
+    preview_path: "post/{{slug}}/"
+    summary: "{{title}}{{note | ternary('  ·  ', '')}}{{note | default('')}}"
+    sortable_fields: &post_sortable_fields [date, title, author, releasePost, mainTag]
+    view_filters: &post_view_filters
+      - label: Wiersze
+        field: template
+        pattern: poem
+      - label: Recenzje / proza
+        field: template
+        pattern: review
+      - label: Teksty (przedmowy)
+        field: template
+        pattern: text
+      - label: Spisy osób
+        field: template
+        pattern: default
+      - label: Szkice
+        field: draft
+        pattern: true
+      - label: Ukryte
+        field: hidden
+        pattern: true
+    view_groups: &post_view_groups
+      - label: Numer wydania
+        field: releasePost
+      - label: Dział
+        field: mainTag
+      - label: Szablon
+        field: template
+      - label: Rok
+        field: date
+        pattern: '\d{4}'
+    media_folder: /public/media/posts/{{slug}}
+    public_folder: /media/posts/{{slug}}
+    fields:
+      - name: title
+        label: Tytuł
+        widget: string
+      - name: note
+        label: Notatka redakcyjna
+        widget: string
+        required: false
+        hint: "Pokazuje się w CMS obok tytułu oraz na listach w nawiasie kwadratowym, np. *** [pierwszy wers]."
+      - name: author
+        label: Autor/ka
+        widget: relation
+        collection: autorzy
+        value_field: "{{slug}}"
+        search_fields: [name]
+        display_fields: [name]
+      - name: date
+        label: Data publikacji
+        widget: datetime
+      - name: template
+        label: Szablon
+        widget: select
+        default: poem
+        options:
+          - label: Wiersz
+            value: poem
+          - label: Recenzja / proza
+            value: review
+          - label: Tekst (np. przedmowa)
+            value: text
+          - label: Domyślny (np. spis osób autorskich)
+            value: default
+      - name: releasePost
+        label: Numer wydania
         widget: relation
         collection: wpisy-indeks
         value_field: "{{slug}}"
         search_fields: [title]
         display_fields: [title]
+        filters:
+          - field: featured
+            values: [true]
         required: false
-      - name: nextPost
-        label: Następny wpis (▷)
+        hint: "Tag tego numeru dopina się automatycznie."
+      - name: mainTag
+        label: Dział
         widget: relation
-        collection: wpisy-indeks
+        collection: tagi
         value_field: "{{slug}}"
-        search_fields: [title]
-        display_fields: [title]
+        search_fields: [name]
+        display_fields: [name]
         required: false
+        hint: "Grafika tego tagu jest nagłówkiem tekstu. Tag działu dopina się automatycznie."
+      - name: tags
+        label: Dodatkowe tagi
+        widget: relation
+        collection: tagi
+        value_field: "{{slug}}"
+        search_fields: [name]
+        display_fields: [name]
+        multiple: true
+        required: false
+        hint: "Np. „recenzje” albo „przedmowa”. Działu ani numeru wydania nie trzeba tu powtarzać."
+      - name: epigraph
+        label: Motto nad tekstem (opcjonalne)
+        widget: text
+        required: false
+        hint: "Wyświetlane drobnym drukiem po prawej nad wierszem (każdy wiersz w osobnej linii)."
+      - name: body
+        label: Treść
+        widget: richtext
+        modes: [rich_text, raw]
+        hint: "W wierszach: Shift+Enter = nowy wers, Enter = nowa strofa. Przycisk Cytat („>”) daje wcięcie tekstu."
+      - *image_field_strict
+      - name: draft
+        label: Szkic
+        widget: boolean
+        default: false
+      - name: hidden
+        label: Ukryty
+        widget: boolean
+        default: false
+      - name: excludeFromHomepage
+        label: Poza stroną główną
+        widget: boolean
+        default: true
       - name: reviewPost
         label: Recenzja działu
         widget: relation
@@ -275,11 +453,28 @@ collections:
         search_fields: [title]
         display_fields: [title]
         required: false
+      - name: prevPost
+        label: Poprzedni wpis (◁) – tylko jeśli inny niż kolejność numeru
+        widget: relation
+        collection: wpisy-indeks
+        value_field: "{{slug}}"
+        search_fields: [title]
+        display_fields: [title]
+        required: false
+        hint: "Zostaw puste – wylicza się automatycznie z kolejności czytania na stronie wydania."
+      - name: nextPost
+        label: Następny wpis (▷) – tylko jeśli inny niż kolejność numeru
+        widget: relation
+        collection: wpisy-indeks
+        value_field: "{{slug}}"
+        search_fields: [title]
+        display_fields: [title]
+        required: false
+        hint: "Zostaw puste – wylicza się automatycznie z kolejności czytania na stronie wydania."
       - name: customTitle
         label: Tytuł w nawigacji
         widget: string
         required: false
-        hint: "Zastępuje tytuł między strzałkami ◁ ▷. W wierszu i recenzji można użyć HTML (np. <em>)."
       - name: displayCustomNav
         label: Nawigacja ◁ ▷
         widget: boolean
@@ -304,27 +499,20 @@ collections:
         label: Tytuł drugiego tekstu
         widget: string
         required: false
-        hint: "Tylko szablon recenzji."
       - name: displayAuthorBio
         label: Biogram pod tekstem
         widget: boolean
         default: false
         hint: "Dotyczy szablonu tekstu – wiersz i recenzja zawsze pokazują biogram."
-      - &meta_title_field
-        name: metaTitle
-        label: Tytuł SEO
-        widget: string
-        required: false
-      - &meta_description_field
-        name: metaDescription
-        label: Opis SEO
-        widget: text
-        required: false
-        hint: "Puste = pierwsze 45 słów treści."
+      - *meta_title_field
+      - *meta_description_field
       - name: updated
         label: Data aktualizacji
         widget: datetime
         required: false
+      - name: kind
+        widget: hidden
+        default: text
       - name: format
         widget: hidden
         default: markdown
@@ -335,7 +523,7 @@ collections:
   - name: strony
     label: Strony
     label_singular: Strona
-    description: Nowe strony (np. O nas) pisane w edytorze rich text.
+    description: Nowe strony statyczne (np. O nas, Kontakt) w Markdownie.
     folder: src/content/pages
     extension: md
     format: yaml-frontmatter
@@ -346,7 +534,6 @@ collections:
     slug: "{{slug}}"
     preview_path: "{{slug}}/"
     summary: "{{title}}"
-    # Publii trzymał media stron w tym samym katalogu co media wpisów
     media_folder: /public/media/posts/{{slug}}
     public_folder: /media/posts/{{slug}}
     fields:
@@ -367,7 +554,7 @@ collections:
         label: Treść
         widget: richtext
         modes: [rich_text, raw]
-      - *image_field
+      - *image_field_strict
       - name: template
         label: Szablon
         widget: select
@@ -411,15 +598,53 @@ collections:
   - divider: true
 
   # ---------------------------------------------------------------------------
-  # Tagi i osoby autorskie
+  # Nawigacja, tagi i osoby autorskie
   # ---------------------------------------------------------------------------
+  - name: ustawienia
+    label: Menu i ustawienia
+    description: Nawigacja główna w nagłówku strony.
+    files:
+      - name: menu
+        label: Menu główne
+        file: src/data/menu.json
+        format: json
+        editor:
+          preview: false
+        fields:
+          - name: items
+            label: Pozycje menu
+            label_singular: Pozycja menu
+            widget: list
+            root: true
+            summary: "{{fields.label}}  ·  {{fields.url}}"
+            fields:
+              - name: label
+                label: Etykieta
+                widget: string
+              - name: url
+                label: Adres URL
+                widget: string
+                required: false
+                hint: "Np. /o-nas/ albo /post/tags/wydarzenia/"
+              - name: target
+                label: Otwieranie
+                widget: select
+                default: _self
+                required: false
+                options:
+                  - label: Ta sama karta (_self)
+                    value: _self
+                  - label: Nowa karta (_blank)
+                    value: _blank
+
   - name: tagi
     label: Tagi
     label_singular: Tag
-    description: Numery wydań, działy, wydarzenia i inne tagi.
+    description: Numery wydań, działy, wydarzenia i inne tagi. Usuwanie zablokowane, żeby nie zerwać odwołań.
     folder: src/content/tags
     extension: json
     format: json
+    delete: false
     identifier_field: name
     slug: "{{slug}}"
     preview_path: "post/tags/{{slug}}/"
@@ -449,12 +674,14 @@ collections:
         required: false
         fields:
           - name: src
-            label: Plik
+            label: Plik (upload – bez zewnętrznych linków)
             widget: image
+            choose_url: false
           - name: alt
-            label: Tekst alternatywny
+            label: Tekst alternatywny (WCAG)
             widget: string
             required: false
+            hint: "Uzupełnij opis grafiki – wymagany przez WCAG 2.1 AA."
           - name: caption
             label: Podpis
             widget: string
@@ -499,9 +726,11 @@ collections:
   - name: autorzy
     label: Osoby autorskie
     label_singular: Osoba autorska
+    description: Profile osób autorskich z biogramami. Usuwanie zablokowane, żeby nie zerwać odwołań.
     folder: src/content/authors
     extension: json
     format: json
+    delete: false
     identifier_field: name
     slug: "{{slug}}"
     preview_path: "post/authors/{{slug}}/"
@@ -526,16 +755,17 @@ collections:
         label: Strona WWW
         widget: string
         required: false
+        pattern: ['^https?://.+', 'Adres musi zaczynać się od http:// lub https://']
 
   - divider: true
 
   # ---------------------------------------------------------------------------
-  # Archiwum z Publii (HTML – edycja kodu)
+  # Archiwum z Publii (HTML – edycja kodu, bez tworzenia i usuwania)
   # ---------------------------------------------------------------------------
   - name: wpisy-html
     label: Archiwum z Publii (HTML)
     label_singular: Wpis z Publii
-    description: Archiwalne wydania 1–4 przeniesione z Publii (kod HTML). Nowe wpisy i numery dodawaj w głównej kolekcji „Wpisy”.
+    description: Archiwalne wydania 1–4 przeniesione z Publii (kod HTML). Usuwanie zablokowane.
     folder: src/content/posts
     extension: md
     format: yaml-frontmatter
@@ -543,6 +773,7 @@ collections:
       field: format
       value: html
     create: false
+    delete: false
     identifier_field: title
     slug: "{{slug}}"
     preview_path: "post/{{slug}}/"
@@ -615,7 +846,39 @@ collections:
         label: Treść (HTML)
         widget: richtext
         modes: [raw]
-      - *image_field
+      - &image_field_legacy
+        name: featuredImage
+        label: Obrazek wyróżniający
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - name: src
+            label: Plik
+            widget: image
+            choose_url: false
+          - name: alt
+            label: Tekst alternatywny
+            widget: string
+            required: false
+          - name: caption
+            label: Podpis
+            widget: string
+            required: false
+          - name: credits
+            label: Autor/ka zdjęcia
+            widget: string
+            required: false
+          - name: width
+            label: Szerokość (px)
+            widget: number
+            value_type: int
+            required: false
+          - name: height
+            label: Wysokość (px)
+            widget: number
+            value_type: int
+            required: false
       - name: draft
         label: Szkic
         widget: boolean
@@ -709,7 +972,7 @@ collections:
   - name: strony-html
     label: Strony z Publii (HTML)
     label_singular: Strona z Publii
-    description: Strony przeniesione z Publii (HTML) – edycja kodu.
+    description: Strony przeniesione z Publii (HTML) – edycja kodu. Usuwanie zablokowane.
     folder: src/content/pages
     extension: md
     format: yaml-frontmatter
@@ -717,6 +980,7 @@ collections:
       field: format
       value: html
     create: false
+    delete: false
     identifier_field: title
     slug: "{{slug}}"
     preview_path: "{{slug}}/"
@@ -741,7 +1005,7 @@ collections:
         label: Treść (HTML)
         widget: richtext
         modes: [raw]
-      - *image_field
+      - *image_field_legacy
       - name: template
         label: Szablon
         widget: select

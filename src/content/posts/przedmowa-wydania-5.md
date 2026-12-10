@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "Przedmowa"
 note: "wydania 5"
 date: "2026-12-07T10:03:00Z"
@@ -10,8 +11,6 @@ mainTag: "wydanie-5-krainy"
 excludeFromHomepage: true
 metaTitle: "Przedmowa"
 customTitle: "Przedmowa"
-prevPost: "wydanie-5-krainy-12122026"
-nextPost: "zrodlociecie"
 releasePost: "wydanie-5-krainy-12122026"
 format: "markdown"
 ---

@@ -45,7 +45,7 @@ Pokazuje, czego brakuje, buduje stronę i sprawdza odnośniki.
 
 ## Zasady, których skrypt się trzyma
 
-- Nowe wpisy numeru powstają jako Markdown (`format: markdown`), więc trafiają od razu do domyślnej kolekcji **Wpisy** w CMS (a kafelki strony numeru trafiają do pola `tiles` zamiast ręcznego HTML).
+- Nowe wpisy numeru powstają jako Markdown (`format: markdown`) z polem `kind` (`issue` / `event` / `text`), więc trafiają od razu do odpowiednich kolekcji CMS (**Wydania**, **Wydarzenia**, **Teksty numerów**). Kafelki (`tiles`) i kolejność czytania ◁ ▷ (`readingOrder`) zapisują się na stronie wydania.
 - `import` nie nadpisuje istniejących wpisów. Podmienia tylko zaślepki („… w przygotowaniu”,
   „… wkrótce”). Różnice między plikiem a stroną wypisuje; `--nadpisz slug` bierze treść z pliku.
   Ręczne poprawki w CMS są więc bezpieczne.

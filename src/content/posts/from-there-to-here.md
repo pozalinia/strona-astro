@@ -1,4 +1,5 @@
 ---
+kind: "text"
 title: "From there to here, from here to there, funny things are everywhere!"
 date: "2026-12-07T10:17:00Z"
 updated: "2026-12-07T10:17:00Z"
@@ -7,8 +8,6 @@ template: "review"
 tags: ["wydanie-5-krainy", "ziemiomorze"]
 mainTag: "ziemiomorze"
 excludeFromHomepage: true
-prevPost: "l-s"
-nextPost: "po-przebudzeniu-usmiechasz-sie-jak-pajac"
 releasePost: "wydanie-5-krainy-12122026"
 reviewPost: "ziemiomorze"
 format: "markdown"

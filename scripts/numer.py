@@ -134,6 +134,7 @@ def visible_html(markup):
     text = re.sub(r'(?<!\\)</?[a-zA-Z][^>]*>', '', markup)
     text = re.sub(r'(?<!\\)\[((?:\\\]|[^\]])+)\]\([^)]+\)', r'\1', text)
     text = re.sub(r'(?m)^#{1,6}\s+', '', text)
+    text = re.sub(r'(?m)^>\s?', '', text)
     text = re.sub(r'\\\n', '\n', text)
     text = re.sub(r'(?<!\\)\*\*((?:\\\*|[^*\n])+?)(?<!\\)\*\*', r'\1', text)
     text = re.sub(r'(?<!\\)\*((?:\\\*|[^*\n])+?)(?<!\\)\*', r'\1', text)
@@ -246,7 +247,7 @@ def poem(paras, opts):
         if columns and p['text'].startswith(' ' * 30) and lines and lines[-1] is not None:
             lines.append(None)
         for seg in split_lines(p['runs']) if p['runs'] else [[]]:
-            if cls or small:
+            if (cls and cls != 'tekst-wciecie') or small:
                 parts = re.split(r'[ \t\xa0]{5,}', inline(seg).strip(BLANK)) if columns else [poem_line(inline(seg))]
                 for part in parts:
                     if not part.strip():
@@ -255,22 +256,26 @@ def poem(paras, opts):
                         lines.append(('html', f'<small>{part}</small>' if small else part, cls))
             else:
                 parts = re.split(r'[ \t\xa0]{5,}', md_inline(seg).strip(BLANK)) if columns else [poem_line(md_inline(seg))]
+                kind_line = 'quote' if cls == 'tekst-wciecie' else 'md'
                 for part in parts:
                     if not part.strip():
                         lines.append(None)
                     else:
-                        lines.append(('md', md_line_start(part), ''))
+                        lines.append((kind_line, md_line_start(part), ''))
         prev = p
     while lines and lines[0] is None:
         lines.pop(0)
     while lines and lines[-1] is None:
         lines.pop()
-    blocks, stanza = [], []
+    blocks, stanza, qbuf = [], [], []
 
     def flush():
         if stanza:
             blocks.append('\\\n'.join(stanza))
             stanza.clear()
+        if qbuf:
+            blocks.append('\n'.join(f'> {l}\\' if i + 1 < len(qbuf) else f'> {l}' for i, l in enumerate(qbuf)))
+            qbuf.clear()
 
     for line in lines:
         if line is None:
@@ -278,7 +283,13 @@ def poem(paras, opts):
         elif line[0] == 'html':
             flush()
             blocks.append(p_tag(line[1], line[2]))
+        elif line[0] == 'quote':
+            if stanza:
+                flush()
+            qbuf.append(line[1])
         else:
+            if qbuf:
+                flush()
             stanza.append(line[1])
     flush()
     return '\n\n'.join(blocks)
@@ -311,7 +322,7 @@ def prose(paras, opts):
             kind = 'verse'
         else:
             kind = 'p'
-        if kind in ('p', 'verse'):
+        if kind in ('p', 'verse', 'quote'):
             line = '\\\n'.join(md_line_start(md_inline(seg).strip(' \t').replace('\t', ' ')) for seg in split_lines(p['runs']))
         else:
             line = '<br>'.join(inline(seg).strip(' \t').replace('\t', ' ') for seg in split_lines(p['runs']))
@@ -329,8 +340,11 @@ def prose(paras, opts):
             out.append(f'#### {" ".join(lines)}')
         elif kind in ('p', 'verse'):
             out.append('\\\n'.join(lines))
+        elif kind == 'quote':
+            joined = '\\\n'.join(lines).split('\n')
+            out.append('\n'.join(f'> {l}' for l in joined))
         else:
-            out.append(p_tag('<br>'.join(lines), 'tekst-wciecie' if kind == 'quote' else kind))
+            out.append(p_tag('<br>'.join(lines), kind))
     return '\n\n'.join(out)
 
 
@@ -740,15 +754,12 @@ class Importer:
         self.notes, self.differs = [], []
         self.first_run = not repo.post(self.names['issue']).exists()
         self.known = repo.author_names()
-        chain = [self.names['foreword']]
+        self.chain = [self.names['foreword']]
         for s in plan['dzialy']:
-            chain += [s['slug']] + [t['slug'] for t in s['teksty']]
-        issue = self.names['issue']
-        self.around = {slug: (chain[i - 1] if i else issue, chain[i + 1] if i + 1 < len(chain) else issue)
-                       for i, slug in enumerate(chain)}
+            self.chain += [s['slug']] + [t['slug'] for t in s['teksty']]
 
     def nav(self, slug):
-        return {'prevPost': self.around[slug][0], 'nextPost': self.around[slug][1], 'releasePost': self.names['issue']}
+        return {'releasePost': self.names['issue']}
 
     def author_slug(self, name):
         return self.known.get(norm(name), slugify(name))
@@ -805,8 +816,9 @@ class Importer:
         date = datetime.strptime(self.plan['data'], '%Y-%m-%d')
         dotted, spoken = f'{date:%d.%m.%Y}', f'{date.day} {MONTHS[date.month - 1]} {date.year}'
         self.create(names['issue'], '' if self.first_run else None,
-                    f'Wydanie {n} „{name}”, {dotted}', author='admin', template='default',
-                    tags=['wydania', names['tag']], mainTag='wydania', excludeFromHomepage=False, featured=True)
+                    f'Wydanie {n} „{name}”, {dotted}', kind='issue', author='admin', template='default',
+                    tags=['wydania', names['tag']], mainTag='wydania', excludeFromHomepage=False, featured=True,
+                    readingOrder=self.chain)
         intro = '\n\n'.join([
             f'Zapraszamy na wydarzenie premierowe {n}. numeru czasopisma literackiego „POZa Linią”.',
             f'Tym razem motywem będą „{name}”. W numerze zostaną zaprezentowane teksty '
@@ -814,27 +826,27 @@ class Importer:
             f'📆 {spoken}', PH_PREMIERE, ACCESS])
         premiere_new = not self.repo.post(names['premiere']).exists()
         self.create(names['premiere'], intro if premiere_new else None, f'Premiera. Wydanie {n}, {dotted}',
-                    author='admin', template='default', tags=['wydarzenia', names['tag'], 'premiera'],
+                    kind='event', author='admin', template='default', tags=['wydarzenia', names['tag'], 'premiera'],
                     mainTag='wydarzenia', excludeFromHomepage=True, featured=True)
         foreword_new = not self.repo.post(names['foreword']).exists()
         self.create(names['foreword'], PH_FOREWORD if foreword_new else None, 'Przedmowa', note=f'wydania {n}',
-                    author='admin', template='text', tags=['przedmowa', names['tag']], mainTag=names['tag'],
+                    kind='text', author='admin', template='text', tags=['przedmowa', names['tag']], mainTag=names['tag'],
                     excludeFromHomepage=True, metaTitle='Przedmowa', customTitle='Przedmowa', **self.nav(names['foreword']))
 
     def texts(self):
         problems = []
         for s in self.plan['dzialy']:
             new = not self.repo.post(s['slug']).exists()
-            self.create(s['slug'], PH_CRITIC if new else None, s['nazwa'], author='redakcja', template='review',
+            self.create(s['slug'], PH_CRITIC if new else None, s['nazwa'], kind='text', author='redakcja', template='review',
                         tags=['recenzje', self.names['tag'], s['slug']], mainTag=s['slug'],
                         excludeFromHomepage=True, **self.nav(s['slug']))
             for t in s['teksty']:
                 markup, same, paras = render(self.src, s, t)
                 if not same:
-                    problems.append(f'{t["slug"]}: HTML różni się od źródła')
+                    problems.append(f'{t["slug"]}: treść różni się od źródła')
                 self.notes += warnings_for(t, paras)
                 tags = (['recenzje'] if t.get('opcje', {}).get('recenzja') else []) + [self.names['tag'], s['slug']]
-                self.create(t['slug'], markup, t['tytul'], note=t.get('notatka'), author=self.author_slug(t['autor']),
+                self.create(t['slug'], markup, t['tytul'], note=t.get('notatka'), kind='text', author=self.author_slug(t['autor']),
                             template=t['szablon'], tags=tags, mainTag=s['slug'], excludeFromHomepage=True,
                             **self.nav(t['slug']), reviewPost=s['slug'])
         return problems
@@ -849,8 +861,9 @@ class Importer:
                 label = f'{t["tytul"]} [{t["notatka"]}]' if t.get('notatka') else t['tytul']
                 out.append(f'  - [{md_esc(label)}](/post/{slug}/)')
         self.create(self.names['toc'], '\n'.join(out), f'Osoby autorskie - Wydanie {self.plan["numer"]}',
-                    author='redakcja', template='default', tags=['spis-osob-autorskich', self.names['tag']],
-                    mainTag='spis-osob-autorskich', excludeFromHomepage=True, customTitle='Osoby autorskie')
+                    kind='text', author='redakcja', template='default', tags=['spis-osob-autorskich', self.names['tag']],
+                    mainTag='spis-osob-autorskich', excludeFromHomepage=True, releasePost=self.names['issue'],
+                    customTitle='Osoby autorskie')
 
     def tags_and_authors(self, bios):
         flags = {'displayFeaturedImage': True, 'displayPostCounter': False, 'displayDescription': False,
@@ -943,9 +956,10 @@ class Importer:
                     if self.repo.post(slug).exists():
                         continue
                     name = json.loads((self.repo.authors / f'{author}.json').read_text(encoding='utf-8'))['name']
-                    self.create(slug, body, '***', note=f'Drugi tekst krytyczny ({name}) - {s["nazwa"]}', author=author,
+                    self.create(slug, body, '***', note=f'Drugi tekst krytyczny ({name}) - {s["nazwa"]}', kind='text', author=author,
                                 template='review', tags=['recenzje', self.names['tag'], s['slug']],
-                                mainTag=s['slug'], excludeFromHomepage=True, secondTextTitle='***')
+                                mainTag=s['slug'], excludeFromHomepage=True, releasePost=self.names['issue'],
+                                secondTextTitle='***')
                     self.add_fields(s['slug'], coauthor=author, coauthorText=slug)
                 else:
                     self.notes.append(f'{path.name}: strona działu mieści dwa teksty krytyczne')
