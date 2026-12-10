@@ -7,14 +7,14 @@
 # Archiwalne treści przeniesione z Publii (format: html) są na dole za separatorem,
 # w trybie kodu HTML, żeby edytor rich text nie naruszał starego formatowania.
 
-app_title: POZa Linią – redakcja
-# Podgląd prowadzi na gałąź preview, na którą zapisuje CMS
-site_url: https://preview.strona-astro.pages.dev
+app_title: POZa Linią – redakcja (test cms-propozycja)
+# Tymczasowo pod gałąź testową – przed scaleniem do preview zmień z powrotem na preview
+site_url: https://cms-propozycja.strona-astro.pages.dev
 
 backend:
   name: github
   repo: pozalinia/strona-astro
-  branch: preview
+  branch: cms-propozycja
   # Worker sveltia-cms-auth (logowanie przez GitHub OAuth) – odkomentuj po wdrożeniu.
   # Do tego czasu można logować się tokenem („Sign In with Token”).
   # base_url: https://sveltia-cms-auth.<SUBDOMENA>.workers.dev
