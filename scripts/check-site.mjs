@@ -108,9 +108,7 @@ for (const slug of tags) {
 }
 
 // 3. Relacje i WCAG we wpisach i stronach
-const LEGACY_FB_ALLOWLIST = new Set([
-  'spotkanie-autorskie-z-piotrem-okninskim-wokol-ksiazki-poetyckiej-pod-pyszczkiem',
-]);
+const LEGACY_FB_ALLOWLIST = new Set();
 
 for (const slug of posts) {
   const fm = readFrontmatter(path.join(postsDir, `${slug}.md`));
