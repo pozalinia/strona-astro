@@ -6,9 +6,10 @@ import { asset } from '../lib/content';
 
 interface Props {
   bioToggle?: boolean;
+  patronaty?: boolean;
 }
 
-const { bioToggle = false } = Astro.props;
+const { bioToggle = false, patronaty = false } = Astro.props;
 ---
 
 <footer class="footer">
@@ -23,6 +24,8 @@ const { bioToggle = false } = Astro.props;
     </button>
   </div>
 </footer>
-<script is:inline defer src={asset('/assets/js/scripts.min.js')}></script>
 <Fragment set:html={bodyEnd} />
+<script is:inline defer src={asset('/assets/js/wcag.js')}></script>
+<script is:inline defer src={asset('/assets/js/scripts.min.js')}></script>
+{patronaty && <script is:inline defer src={asset('/assets/js/patronaty.js')}></script>}
 {bioToggle && <Fragment set:html={toggleBio} />}

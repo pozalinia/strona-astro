@@ -23,6 +23,8 @@ const attrs = {
   srcset: set,
   sizes: set ? IMAGE_SIZES.hero : undefined,
   loading: 'eager' as const,
+  fetchpriority: 'high' as const,
+  decoding: 'async' as const,
   height: image.height,
   width: image.width,
   alt: image.alt ?? '',

@@ -23,7 +23,12 @@ const authors = await getCollection('authors');
 const author = authors.find((entry) => entry.id === data.author);
 ---
 
-<Base bodyClass="page-template" title={data.metaTitle} description={data.metaDescription || metaDescription(page.body ?? '')}>
+<Base
+  bodyClass="page-template"
+  title={data.metaTitle}
+  description={data.metaDescription || metaDescription(page.body ?? '')}
+  patronaty={page.id === 'patronaty'}
+>
   {
     data.template === 'empty' ? (
       <main class="page">

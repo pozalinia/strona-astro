@@ -1017,6 +1017,8 @@ class Importer:
             if not self.repo.dry:
                 folder.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(data)
+        if not self.repo.dry and target.exists() and (changed or not (folder / 'responsive' / f'{key}-xs.webp').exists()):
+            make_responsive(self.repo.root, target)
         alt = self.plan.get('alt', {}).get(key)
         if not alt and changed:
             self.notes.append(f'grafika „{key}”: dopisz w planie "alt" (stary opis albo nazwa nie opisują obrazu)')
@@ -1143,6 +1145,24 @@ def shrink(root, source, jpeg=False):
               f'.resize({{width:{MAX_WIDTH},withoutEnlargement:true}}){convert}.toBuffer().then(b=>process.stdout.write(b))')
     result = subprocess.run([node, '-e', script, str(source.resolve())], cwd=root, capture_output=True)
     return result.stdout if result.returncode == 0 and result.stdout else None
+
+
+def make_responsive(root, target):
+    """Generuje warianty responsive/<nazwa>-{xs..2xl}.webp, z których korzysta src/lib/content.ts."""
+    node = find_node()
+    if not node:
+        return
+    script = (
+        'const fs=require("fs"),path=require("path"),sharp=require("sharp");'
+        'const src=process.argv[1],dir=path.join(path.dirname(src),"responsive"),stem=path.parse(src).name;'
+        'fs.mkdirSync(dir,{recursive:true});'
+        'const W={xs:640,sm:768,md:1024,lg:1366,xl:1600,"2xl":1920};'
+        '(async()=>{const m=await sharp(src).metadata();'
+        'for(const[k,w]of Object.entries(W)){'
+        'await sharp(src).resize({width:Math.min(w,m.width||w),withoutEnlargement:true})'
+        '.webp({quality:82}).toFile(path.join(dir,`${stem}-${k}.webp`));}})();'
+    )
+    subprocess.run([node, '-e', script, str(target.resolve())], cwd=root, capture_output=True)
 
 
 def load_plan(src):

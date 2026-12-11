@@ -18,9 +18,21 @@ interface Props {
   canonical?: boolean;
   /** Skrypt rozwijania biogramów (szablony wiersza, recenzji i tekstu) */
   bioToggle?: boolean;
+  /** Skrypty lightboxa i rozwijania opisów (wyłącznie strona /patronaty/) */
+  patronaty?: boolean;
 }
 
-const { bodyClass, title, description, robots, prevUrl, nextUrl, canonical = true, bioToggle = false } = Astro.props;
+const {
+  bodyClass,
+  title,
+  description,
+  robots,
+  prevUrl,
+  nextUrl,
+  canonical = true,
+  bioToggle = false,
+  patronaty = false,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -39,6 +51,7 @@ const { bodyClass, title, description, robots, prevUrl, nextUrl, canonical = tru
     {prevUrl && <link rel="prev" href={prevUrl} />}
     {nextUrl && <link rel="next" href={nextUrl} />}
     <link rel="stylesheet" href={asset('/assets/css/style.css')} />
+    <link rel="stylesheet" href={asset('/assets/css/wcag.css')} />
     <noscript><style is:inline>img[loading] { opacity: 1; }</style></noscript>
     <Fragment set:html={headBottom} />
   </head>
@@ -46,6 +59,6 @@ const { bodyClass, title, description, robots, prevUrl, nextUrl, canonical = tru
     <CookieConsent />
     <Header />
     <slot />
-    <Footer bioToggle={bioToggle} />
+    <Footer bioToggle={bioToggle} patronaty={patronaty} />
   </body>
 </html>

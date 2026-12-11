@@ -35,6 +35,7 @@ const tiles = post.data.tiles ?? [];
                   <figure class="post__image">
                     <img
                       loading="lazy"
+                      decoding="async"
                       src={tile.src}
                       alt={tile.alt}
                       width={tile.width}
