@@ -34,6 +34,7 @@ const nextBottom = isReview && !hasExplicitNext && !orderNav ? undefined : nextT
 const heroImage = data.mainTag ? lookups.tagBySlug.get(data.mainTag)?.data.image : undefined;
 const author = lookups.authorBySlug.get(data.author);
 const showBio = template !== 'text' || data.displayAuthorBio;
+const isPrzedmowa = data.tags.includes('przedmowa');
 const coauthor = data.coauthor ? lookups.authorBySlug.get(data.coauthor) : undefined;
 const coauthorText = bySlug(data.coauthorText);
 const epigraphLines = data.epigraph ? data.epigraph.split(/\r?\n/).filter((l) => l.trim().length > 0) : [];
@@ -75,7 +76,7 @@ const secondTitleStyle = 'text-align: center; margin-bottom: 2rem;';
       )
     }
 
-    <div class="post-layout">
+    <div class:list={['post-layout', { 'post-layout--centered': isPrzedmowa }]}>
       <div
         class:list={[
           'entry-wrapper content__entry layout-area-text',
@@ -102,7 +103,12 @@ const secondTitleStyle = 'text-align: center; margin-bottom: 2rem;';
       {showBio && author && <Bio author={author} heading={isReview ? 'h6' : 'h3'} />}
       {
         coauthorText && (
-          <div class="entry-wrapper content__entry layout-area-text">
+          <div
+            class:list={[
+              'entry-wrapper content__entry layout-area-text',
+              { 'content__entry--md': coauthorText.data.format !== 'html' },
+            ]}
+          >
             {isReview ? (
               <h4 style={secondTitleStyle} set:html={data.secondTextTitle || coauthorText.data.title} />
             ) : (
@@ -243,5 +249,40 @@ const secondTitleStyle = 'text-align: center; margin-bottom: 2rem;';
   }
   .poem-scrollbar > div {
     height: 1px;
+  }
+  /* Przedmowy nie mają biogramu autora – centrujemy kolumnę z tekstem */
+  .post-layout--centered .content__entry {
+    margin-inline: auto;
+  }
+  @media all and (min-width: 65em) {
+    .post-layout--centered {
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--post-text-width)) minmax(0, 1fr);
+    }
+  }
+  /* Przypisy dolne w Markdownie (GFM) */
+  .content__entry .footnotes {
+    border-top: 1px solid var(--light, #CACBCF);
+    font-size: 0.9rem;
+    margin-top: calc(var(--baseline) * 8 + 0.4vw);
+    padding-top: calc(var(--baseline) * 4);
+  }
+  .content__entry .footnotes .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .content__entry .footnotes ol {
+    margin: 0;
+    padding-left: 1.5rem;
+  }
+  .content__entry .footnotes p {
+    margin-top: 0;
   }
 </style>
