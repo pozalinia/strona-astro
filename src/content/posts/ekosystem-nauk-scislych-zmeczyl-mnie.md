@@ -3,14 +3,14 @@ kind: "text"
 title: "***"
 note: "Ekosystem nauk ścisłych zmęczył mnie"
 date: "2026-12-07T10:21:00Z"
-updated: "2026-12-07T10:21:00Z"
+updated: "2026-12-11T22:45:00Z"
 author: "jan-szczur"
 template: "poem"
-tags: ["wydanie-5-krainy", "ziemiomorze"]
-mainTag: "ziemiomorze"
+tags: ["wydanie-5-krainy", "transfer"]
+mainTag: "transfer"
 excludeFromHomepage: true
 releasePost: "wydanie-5-krainy-12122026"
-reviewPost: "ziemiomorze"
+reviewPost: "transfer"
 format: "markdown"
 ---
 
