@@ -1,0 +1,19 @@
+---
+kind: "text"
+title: "To jest ta tajemnica?"
+date: "2026-12-07T10:19:00Z"
+updated: "2026-12-07T10:19:00Z"
+author: "natalia-kostrzewa"
+template: "poem"
+tags: ["wydanie-5-krainy", "ziemiomorze"]
+mainTag: "ziemiomorze"
+excludeFromHomepage: true
+releasePost: "wydanie-5-krainy-12122026"
+reviewPost: "ziemiomorze"
+format: "markdown"
+---
+
+Ziemia jest kulą i to jest fakt naukowy.\
+Ale gdy dotrzemy do krawędzi włóczęgi spadamy, i to jest fakt historyczny.\
+Zanim wzejdzie ciągłość, najpierw było falowanie i kołysanie paproci.\
+Za ich odcięciem leży nauka, której paradygmat straszy prosto w oczy.

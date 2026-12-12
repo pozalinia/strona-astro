@@ -7,7 +7,10 @@ import Search from './Search.astro';
 
 <header class="top js-header">
   <a class="logo" href="/">
-    <img src={SITE.logo.src} alt={SITE.name} width={SITE.logo.width} height={SITE.logo.height} />
+    <picture>
+      <source srcset="/media/files/logo_dark.png" media="(prefers-color-scheme: dark)" />
+      <img src={SITE.logo.src} alt={SITE.name} width={SITE.logo.width} height={SITE.logo.height} decoding="async" />
+    </picture>
   </a>
   <nav class="navbar js-navbar">
     <button class="navbar__toggle js-toggle" aria-label="Menu" aria-haspopup="true" aria-expanded="false">
@@ -19,3 +22,15 @@ import Search from './Search.astro';
   </nav>
   <Search />
 </header>
+
+<style is:global>
+  .logo picture {
+    display: contents;
+  }
+  .logo picture > img {
+    height: var(--navbar-height);
+    object-fit: contain;
+    padding: calc(var(--baseline) * 2) 0;
+    width: auto;
+  }
+</style>

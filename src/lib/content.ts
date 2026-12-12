@@ -55,6 +55,7 @@ export function smallestImage(src: string) {
 function enhanceImage(tag: string) {
   let out = tag;
   if (!/\sloading=/i.test(out)) out = out.replace(/^<img\b/i, '<img loading="lazy"');
+  if (!/\sdecoding=/i.test(out)) out = out.replace(/^<img\b/i, '<img decoding="async"');
   const src = out.match(/\ssrc="([^"]*)"/i)?.[1];
   if (src && !/\ssrcset=/i.test(out)) {
     const set = srcset(src);

@@ -2,7 +2,8 @@
 // Domyślny szablon wpisu z motywu Publii (post.hbs) – m.in. strony wydań i wydarzeń
 import HeroImage from '../HeroImage.astro';
 import PostBody from '../PostBody.astro';
-import type { Post } from '../../lib/site';
+import { IMAGE_SIZES, srcset } from '../../lib/content';
+import { postUrl, type Post } from '../../lib/site';
 
 interface Props {
   post: Post;
@@ -10,6 +11,7 @@ interface Props {
 
 const { post } = Astro.props;
 const image = post.data.featuredImage;
+const tiles = post.data.tiles ?? [];
 ---
 
 <main class="post">
@@ -23,6 +25,31 @@ const image = post.data.featuredImage;
       {image && <HeroImage image={image} />}
     </div>
     <div class="entry-wrapper content__entry">
+      {
+        tiles.length > 0 && (
+          <section id="grid">
+            {tiles.map((tile) => {
+              const set = srcset(tile.src);
+              return (
+                <a href={postUrl(tile.post)} class="post__image">
+                  <figure class="post__image">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={tile.src}
+                      alt={tile.alt}
+                      width={tile.width}
+                      height={tile.height}
+                      sizes={set ? IMAGE_SIZES.content : undefined}
+                      srcset={set}
+                    />
+                  </figure>
+                </a>
+              );
+            })}
+          </section>
+        )
+      }
       <PostBody entry={post} />
     </div>
   </article>
