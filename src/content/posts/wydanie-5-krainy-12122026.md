@@ -1,6 +1,6 @@
 ---
 title: "PREMIERA! Wydanie 5 „Krainy”, 12.12.2026"
-date: "2026-12-07T10:01:00Z"
+date: "2026-12-12T14:29:00"
 tags:
   - "wydania"
   - "wydanie-5-krainy"
